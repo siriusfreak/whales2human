@@ -1,6 +1,6 @@
 """Are W03's two voices two whales? Implements w03-voices-plan.md. Standard library only.
 
-    python3 -I experiments/w03_voices.py "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv"
+    python3 -I experiments/w03_voices.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv"
 """
 import csv
 import hashlib
@@ -51,7 +51,7 @@ def main(table, dialogues):
     verdicts = {}
     for p in pairs:
         if not (p["earlier"].isdigit() and p["later"].isdigit()):
-            print(f"{p['date']}  {p['earlier']}/{p['later']}  abstain (May 2018, no IPI in S22)")
+            print(f"{p['date']}  {p['earlier']}/{p['later']}  abstain (May 2018, no IPI in S19A)")
             continue
         e, l = int(p["earlier"]), int(p["later"])
         (re_, te), (rl, tl) = lookup(e), lookup(l)
