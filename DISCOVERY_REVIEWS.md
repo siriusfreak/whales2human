@@ -50,6 +50,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#135](https://github.com/DenisSergeevitch/whales2human/pull/135). No discovery changed. A [type-switch test](theories/failed/type-switch.md) failed. Earlier: in [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) the [quick opening test](theories/current/paired-opening.md) lacked support across dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
-*Reviewed 2026-12-20 in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155), author @siriusfreak. No discovery changed. A [dive-anchored count](theories/failed/dive-anchored.md) found no more voices before dives than at matched surface time.*
-
 *Reviewed 2026-12-20 in [#171](https://github.com/DenisSergeevitch/whales2human/pull/171), author @siriusfreak. No discovery changed. The [other-voice stroking signal](theories/failed/other-voice-strokes.md) from #106 did not hold on 12 other tags.*
