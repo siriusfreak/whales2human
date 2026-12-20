@@ -558,3 +558,48 @@ and maximum between-series correlations. Remote sheets have no header.
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Opening gap change
+
+Use the unchanged S01 file from [Start with one file](#start-with-one-file).
+
+```sh
+python3 -I experiments/gap_change.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 56 and 15 triples, then 42 and 13 with a 200 ms buffer.
+[Report and controls](../theories/failed/gap-change.md) | [Frozen plan](gap-change.md)
+
+For the separate five-date check use the same file.
+
+```sh
+python3 -I experiments/gap_change.py "$D/S01/sperm-whale-dialogues.csv" --multi
+```
+
+Expect no scorable dates under the two-wearer requirement. Excluding
+all cross-tag matches leaves 24 triples (20 with the buffer). Equal-date
+errors for repeat and halfway are 13.745 and 18.344 ms before the buffer.
+
+## Hawaii pace
+
+[Plan](hawaii-pace-plan.md) and [report](../theories/current/hawaii-pace.md).
+Use Python 3.11+ (tested 3.14.7), NumPy 2.4.6 and SoundFile 0.14.0
+(libsndfile 1.2.2). In Bash, with these dependencies installed, download
+the six [NOAA S08](../SOURCES.md#s08-hawaiian-array) files outside the clone.
+
+```bash
+D="$HOME/whales2human-inputs/S08"
+mkdir -p "$D"
+while read -r digest file; do
+  curl -fLsS "https://storage.googleapis.com/noaa-pifsc-bioacoustic/${file%%_*}_FLAC/$file" -o "$D/$file" || exit 1
+done < experiments/hawaii-pace.sha256
+python3 experiments/hawaii_pace.py "$D"
+```
+
+The script checks SHA-256, prints the full-rate counterexample audit,
+then every forecast and all minute summaries. Each case gives three A
+times, three B times and the target in 10 microsecond ticks from file
+start, direction order, delay vectors and absolute errors in ms (B mean,
+toward A, last B, rotated). Expect 1,264 October cases and 356 buffered,
+zero in July. No manual labeling. To check metadata separately, use the
+UTC intervals and sheets listed in S08.
