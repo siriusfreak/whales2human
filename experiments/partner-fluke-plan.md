@@ -34,6 +34,8 @@ No PR has used fluking strokes as the outcome. Earlier listener tests used depth
 
 **Usable record.** Samples from the start up to 60 s before the first point after which the depth stays shallower than 1 m for at least 10 minutes (assumed tag release), and before the end. Samples with NaN in `Aw` or `p` are unusable.
 
+> **Amendment before scoring** (commit after `c814e6c`, before any stroke measure was computed). The release rule above fires at the start of every record, because whales rest within 1 m of the surface for more than 10 minutes. Replacement: the record ends at the start of its **final** run of depth below 1 m lasting to the end of the file, if that run is at least 10 minutes long. Where the [W02 replay](dive.py) flags an earlier suspected release (sw078a 35600 s, sw090b 32485 s, sw119a 33470 s, sw119b 31620 s), the earlier time is used. Usable samples stop 60 s before it. Only depth was inspected to make this change.
+
 **Eligible moment** (applies to cues and to baseline times alike):
 
 - depth ≤ 30 m;
