@@ -1,6 +1,6 @@
 # A partner's call did not make the listener swim more
 
-**Retired for these tags.** We first checked a listener-response design on a documented response, then applied it unchanged to calls between two tagged whales. When the other tagged whale called (confirmed by voice), the listener's stroking over the next 30 s was no higher than at moments of the same tag in the same situation: **32 calls, −0.02 per call, p = 0.70**. On the documented response the same design had detected the effect in every random subset of 10 cues.
+**Retired for these tags.** We first checked a listener-response design on a documented response, then applied it unchanged to calls between two tagged whales. When a call was consistent with the other tagged whale's pulse interval, the listener's stroking over the next 30 s was no higher than at moments of the same tag in the same situation: **32 calls, −0.02 per call, p = 0.70**. On the documented response the same design had detected the effect in every random subset of 10 cues.
 
 ## Why the earlier tests could not decide
 
