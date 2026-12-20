@@ -1,6 +1,6 @@
 # Several voices did not precede a listener's dive, but the test could see only a large effect
 
-**Retired as frozen, with a design lesson.** Meerkats move off once about three group members have given move calls. We asked whether a sperm whale at the surface dives sooner after hearing at least two *distinct* other whales (told apart by their pulse intervals) in the last two minutes. Over 18 tags and 207 surface intervals, none of the 21 such moments was followed by a dive to 30 m within two minutes. The listener's own matched moments predicted 0.67. Under the frozen rule that is a **failed prediction with low sensitivity**: the outcome is rare at the moments the rule picks, so the test could have passed only with a large excess.
+**Retired as frozen, with a design lesson.** Meerkats move off once about three group members have given move calls (Bousquet, Sumpter & Manser 2011, [doi:10.1098/rspb.2010.1739](https://doi.org/10.1098/rspb.2010.1739)). We asked whether a sperm whale at the surface dives sooner after hearing at least two *distinct* other whales (told apart by their pulse intervals) in the last two minutes. Over 18 tags and 207 surface intervals, none of the 21 such moments was followed by a dive to 30 m within two minutes. The listener's own matched moments predicted 0.67. Under the frozen rule that is a **failed prediction with low sensitivity**: the outcome is rare at the moments the rule picks, so the test could have passed only with a large excess.
 
 ## What we tested
 
@@ -27,6 +27,6 @@ A further 21 quorum moments abstained: their stratum had fewer than 20 compariso
 
 ## Next test
 
-Anchor on the *dive*, not the call, following Quick & Janik (2012), as listed in [LITERATURE.md](../../LITERATURE.md). For each surface interval that ends in a dive, compare the number of distinct voices heard in the last 2 minutes before fluke-up with the same-length window at matched times earlier in the interval, and in intervals of the same length that end without a dive. That puts every dive in the sample instead of waiting for rare dives after a cue. Freeze it before looking.
+Anchor on the *dive*, not the call, following Quick & Janik (2012, *Proc R Soc B*, [doi:10.1098/rspb.2011.2537](https://doi.org/10.1098/rspb.2011.2537)). For each surface interval that ends in a dive, compare the number of distinct voices heard in the last 2 minutes before fluke-up with the same-length window at matched times earlier in the interval, and in intervals of the same length that end without a dive. That puts every dive in the sample instead of waiting for rare dives after a cue. Freeze it before looking.
 
 [Plan](../../experiments/voice-quorum-plan.md) · [Replay](../../experiments/README.md#voice-quorum) · [T01](../current/dive-intention.md) · [Log](../../LOG.md)
