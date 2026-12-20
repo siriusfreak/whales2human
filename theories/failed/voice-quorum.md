@@ -1,6 +1,6 @@
 # Several voices did not precede a listener's dive, but the test could see only a large effect
 
-**Retired as frozen, with a design lesson.** Meerkats move off once about three group members have given move calls. We asked whether a sperm whale at the surface dives sooner after hearing at least two *distinct* other whales (told apart by their pulse intervals) in the last two minutes. Over 18 tags and 207 surface intervals, none of the 21 such moments was followed by a dive to 30 m within two minutes. The listener's own matched moments predicted 0.67. Under the frozen rule that is a **fail**. It rules out only a strong quorum effect, more than about 4.5 times the base rate, because the outcome is rare at the moments the rule picks.
+**Retired as frozen, with a design lesson.** Meerkats move off once about three group members have given move calls. We asked whether a sperm whale at the surface dives sooner after hearing at least two *distinct* other whales (told apart by their pulse intervals) in the last two minutes. Over 18 tags and 207 surface intervals, none of the 21 such moments was followed by a dive to 30 m within two minutes. The listener's own matched moments predicted 0.67. Under the frozen rule that is a **failed prediction with low sensitivity**: the outcome is rare at the moments the rule picks, so the test could have passed only with a large excess.
 
 ## What we tested
 
@@ -23,7 +23,7 @@ A further 21 quorum moments abstained: their stratum had fewer than 20 compariso
 
 - **The outcome is rare where the cues fall.** Quorum moments come early, often within two minutes of surfacing, because voices heard while coming up still count. Dives come at the end of a surface interval. At the cue moments the matched base rate was 0.032. Even a real effect would have needed at least 3 dives out of 21 (4.5 times the base rate) to reach p < 0.05. This power calculation was added after the result.
 - **Two tags lose most of their surface moments to the pitch rule.** sw114b and sw106a fail the pitch > −20° rule at most surface grid points. The cause may be tag orientation.
-- **Read the zero as a bound, not as evidence of no effect.** No dive followed hearing several voices. Effects smaller than about 4.5 times the base rate remain open.
+- **Not a bound.** At least 3 dives among the 21 cues (observed-to-expected about 4.5) would have been needed to pass. That is a pass threshold, not a confidence bound on the effect. Cues share dates and whales, so no simple bound is offered. Read the zero as a failed prediction with low sensitivity, not as evidence of no effect.
 
 ## Next test
 
