@@ -46,6 +46,22 @@ To compare checksums for the files you have, run this from the checkout on macOS
 grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
 ```
 
+## Moved-boundary replay (T03)
+
+This is an exploratory sensitivity analysis of [W01](../discoveries/closing.md), implementing the frozen plan in [PR #107](https://github.com/DenisSergeevitch/whales2human/pull/107); the result is in [PR #167](https://github.com/DenisSergeevitch/whales2human/pull/167). It reuses the same S01 development encounters and the single S05 birth encounter, so it is **not biological replication**. The scripts use only the standard library and the tracked `closing.py`; raw CSVs remain outside the checkout. The S05 [Haifa annotation CSV](../SOURCES.md#s05-birth-encounter) must be downloaded manually from its credited source and hashed before use.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/moved_boundary_independent.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv" --baseline-only
+python3 -I experiments/moved_boundary_independent.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv" --details --sweep --deletions
+python3 -I experiments/moved_boundary_check.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv"
+python3 -I experiments/moved_boundary_independent.py --self-check
+```
+
+The unjoined baseline must match W01: Dominica **71/74**, **52/54 vs 32.67**, O−E **+19.33**; birth **79/84**, **72/76 vs 42.17**, O−E **+29.83**. At the frozen 600 ms threshold, joined O−E is **+18.33** (94.8% retained) for Dominica and **+24.00** (80.4%) for birth. Any-voice O−E is **+13.67** and **+18.67**, respectively. The score rule says `survives`, but the final verdict is **`no verdict`**: literal trigger-gap cuts abstain in **74/74** and **84/84** forecasts. A separate post-forecast control recovers **66/66** and **69/69**, but does not validate trigger-gap detection. Birth is one encounter and recording deletion gives **6/17** within-deletion retention ratios below 80% (minimum **65.0%**). The first half-launch threshold on the sweep grid is approximately **2.30 s** for Dominica and **1.55 s** for birth.
+
+For S05, `SegmentWhale` is an **overlap index**, not a proven caller; any-voice joining is a sensitivity control, and a recurring number does not establish continuity of caller. The independent checker reproduces the full report, including coverage, short-call, planted-cut, hit-to-miss, deletion, sweep and verdict logic, without importing either project module. The [results record](moved-boundary-results.md#review-comparison) includes both implementations’ counts, all 18 changed cases and all 24 date/recording omissions with omitted-forecast counts. These are calculation checks on reused encounters, not independent biological replication or uncertainty intervals.
+
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
@@ -72,6 +88,14 @@ python3 -m venv .venv
 ```
 
 We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
+
+## Calibrate a rare-event decision rule
+
+[F05 check and limits](listener-sensitivity.md) · [#140](https://github.com/DenisSergeevitch/whales2human/pull/140). Zero forecast Brier .03846 vs history .05165, missing both events. A separate four-day synthetic sign rule cannot pass.
+
+```sh
+python3 -I experiments/listener_sensitivity.py
+```
 
 ## Listener depth
 
@@ -477,6 +501,16 @@ Expect **509** forecasts on seven dates. Average each date's absolute errors equ
 
 The final CSV section gives every scored case. `p,a,b` are source row numbers counting the header as 1. Times there are microseconds. Add a quarter of `surprise_us` to `base_us` and compare with `actual_us`. The next two fields show absolute misses. `clear` flags the retrospective collision check. Omit `--cases` for totals only. No manual choices are needed to replay the annotations.
 
+### Check the birth labels alone
+
+Use only the [S05 CSV](#other-recordings), Python 3.11+ and the standard library. No other datasets, fitting or downloads required.
+
+```sh
+python3 -I experiments/birth_labels.py "$D/S05/Haifa_annotations.csv"
+```
+
+Expect `max inclusive matches 5731 of 5731` and two strict misses (rows 639, 4091). The [worked example](../theories/failed/third-click.md#a-reconstruction-with-the-label-column-hidden) explains why repeating numbers cannot verify a continuing voice. The transfer command below checks the effect on forecasts, including truncation at B2.
+
 ### Third click on four other dates
 
 The [transfer](third-click-transfer-plan.md) needs the same S01 file plus the [27 S04 sheets and S05 CSV](#other-recordings), all outside the clone. Keep [S19A](../SOURCES.md#s19a-retagged-deployment) in the original replay folder `S88A`. This folder name predates the shared source ID adopted in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37). For the optional waveform check, download the 13 FLACs in [this manifest](third-click-audio.sha256) from the [S04 audio folder](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE) into `$D/S04`. Keep the original bytes and filenames.
@@ -491,7 +525,7 @@ P="$D/third-env/bin/python"
 "$P" -I experiments/third_click_transfer.py "$D" --audio --cases
 ```
 
-Tested with Python 3.12.3. Without `--audio`, only xlrd is required. The inputs are checked against SHA-256. Expect **750** primary cases, **44.706 → 44.148 ms** against **41.873 ms** for repetition, and **29 of 84** waveform passes. The [report](../theories/failed/third-click.md#four-separate-dates) explains why the transfer failed.
+Tested with Python 3.12.3. Without `--audio`, only xlrd is required. The inputs are checked against SHA-256. The original **750** annotation cases give **44.706 → 44.148 ms** against **41.873 ms** for repetition, and **29 of 84** waveform passes. The [label check](../theories/failed/third-click.md#why-we-withdrew-the-birth-encounter-as-a-listener-test) reproduces 640 of 644 birth forecasts from position after a reset and all 644 from timing and row order. With the birth set aside, the remaining 106 cases fall short of the required four dates. The recipient test is inconclusive.
 
 With `--cases`, the final table gives the recording, row numbers, timings in microseconds and displaced cue where available. For May, rows refer to sheet one. The last 20 cases (`sw140a`) are the separate alternate view. They never enter the primary score or its rotation. `within` is the weakest within-call waveform correlation and `margin` is P–B similarity minus the larger of P–A and A–B. Blank cells mean no comparison. No manual reassignment of marks is required.
 
@@ -1012,6 +1046,46 @@ stale, own trend and both. Equal rows count scenes. Future columns
 are B, earlier A and future A. The code checks the PDF hash and
 track totals. No manual mark changes or figures written.
 
+## Regional rhythm
+
+[T-204 result](../theories/failed/regional-rhythm.md) · [Plan and audit decisions](regional-rhythm-plan.md) · [Code](regional_rhythm.py)
+
+Use Python 3.14 (tested on 3.14.6). Prepare the external directory
+`D` as in [Other recordings](#other-recordings). Use the original
+bytes. The script checks [launch hashes](inputs.sha256), the
+[S19A](../SOURCES.md#s19a-retagged-deployment) hash and
+[audio hashes](early-audio.sha256) before reading the files.
+
+* Development needs both [S01](../SOURCES.md#s01-dominica-dialogues)
+  CSVs in `S01`, [S02](../SOURCES.md#s02-pacific-codas) v2 in `S02`,
+  the seven [S06](../SOURCES.md#s06-depth-and-posture) v2
+  `prh10.mat` files for 106a, 114b, 119b, 061b, 078a, 085a and 090b
+  in `S06`, and the S19A CSV at the root of `D` as in [Early entry](#early-entry).
+* Transfer adds the 27 launch [S04](../SOURCES.md#s04-may-recordings)
+  worksheets in `S04`. For the optional waveform check, add ten mono
+  FLACs there. Use stems `sw140a_Coda_2` and 3, `sw140b_Coda_11`,
+  12, 13 and 25, and `sw143a_Coda_3`, 4, 5 and 7.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/region-env"
+P="$D/region-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 xlrd==2.0.2 soundfile==0.14.0
+"$P" -I experiments/regional_rhythm.py "$D" --details
+"$P" -I experiments/regional_rhythm.py "$D" --transfer --details
+"$P" -I experiments/regional_rhythm.py "$D" --audio --details
+```
+
+Expect 1,756/3,390 versus 73/7,005 for five clicks. Primary Brier
+errors are .048514 → .053401 on 86 and .232644 → .229692 on 32.
+`--details` prints every triple, counting the header as row one.
+Read prior B, A, next B in time order. The three binary fields show
+their opening patterns. Lead is seconds from A's fifth click.
+`isolated` gives the call separated by the pulse check, if any.
+Positive savings favor doubling. `--audio` includes transfer and
+prints 30 waveform checks. Only one passes, on 140b sheet 25.
+No hand labeling or fitted model files needed.
+
 ## Regular click time
 
 [Report](../theories/failed/regular-time.md) · [Plan](regular-time-plan.md) ·
@@ -1299,6 +1373,50 @@ later, zero primary transfer and three additional. The nine
 extra channels in the [local check](lead_local.py) give no buoy
 passing all criteria. No manual matching.
 
+## Repeated buzzes and vertical reversals
+
+[T-179 report](../theories/failed/repeated-buzz.md) · [plan](repeated-buzz-plan.md)
+· [analysis](repeated_buzz.py) · [second calculation](repeated_buzz_check.py).
+
+Use an empty directory outside the clone. Run from the root. Tested on
+Python 3.14.6. Both scripts verify the original [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) bytes. The
+[2017 time limits](../SOURCES.md#s101t-paired-tag-times) are in the code.
+No manual event choices or R execution.
+
+```sh
+D="$HOME/whales-t179"
+mkdir -p "$D"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 pyreadr==0.5.9 scipy==1.18.1
+"$P" -I experiments/repeated_buzz.py "$D" --details > "$D/train.txt"
+"$P" -I experiments/repeated_buzz_check.py "$D" "$D/train.txt"
+"$P" -I experiments/repeated_buzz.py "$D" --transfer --details > "$D/test.txt"
+"$P" -I experiments/repeated_buzz_check.py "$D" "$D/test.txt" --transfer
+```
+
+Expect 17/178 training and 129/832 test reversals. Test log loss
+.372745 → .374465, rotation tail .4835. The rdata warnings about
+POSIXct and POSIXt reflect use of numeric Unix seconds. The checker
+reads timestamps with pyreadr, starts at A, fits by BFGS and checks
+the cases, probabilities and losses. Its post hoc check removes
+41869–70 from the similar-depth cases, changing +.001373 to −.002843.
+
+In each output, the final CSV lists every forecast. `row` is B's R
+row name at forecast time, `anchor` and `repeat_row` are A's two R
+row names. Hour is the integer Unix hour, lag in seconds since A's
+second minute ended. Prior, last and change are consecutive B depth
+changes in metres, positive down. Gap is A end depth minus B forecast
+depth. The flags are repeat, observed reversal y and earlier reversal
+pre (blank if ineligible). q estimates repeat probability, c is C's
+log odds, r is repeat minus q. H, C, F and opposite are probabilities,
+gain is C loss minus F loss. Matched row is the other B case in
+the local comparison. The summary's bound gives the slope of loss at
+zero, best nonnegative coefficient and resulting saving.
+
 ## Shared foraging
 
 [Plan](shared-foraging-plan.md) · [analysis](shared_foraging.py) · [results](../theories/failed/shared-foraging.md).
@@ -1475,6 +1593,52 @@ Expect .656, .607, .828 in offset order 0, −1, +1 seconds. A separate
 backward search and exact fractions reproduced every selection, role
 and probability within .000000051. A whole-signal direct-form filter,
 separate window selection and rank statistic matched all three results.
+
+## Pulse repeat
+
+[T-192](../theories/failed/pulse-repeat.md) tests a warning on two
+different IPI fields from the ones that produced it. Run with Python
+3.11+ and the standard library from the repository root. The script
+verifies both SHA-256 values against the pinned releases of
+[Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues) and
+[Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment).
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+A="$D/S01/sperm-whale-dialogues.csv"
+B="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$B"
+python3 -I experiments/pulse_repeat.py "$A" "$B" --details
+python3 -B -m unittest discover -s experiments -p 'test_pulse_repeat.py'
+```
+
+Start from 2,442 S01 calls in 98 REC labels on the seven
+[planned tags](pulse-repeat-plan.md). Of 2,253 consecutive triples
+exclude 1,389 other role patterns, five ties and eight returns over
+16 seconds. Of 851 candidates, 287 lack a matching REC and decimal
+start for at least one A and seven lack valid opening IPIs. No
+ambiguous links, first-gap mismatches or unseen second clicks remove
+additional cases. Require a unique match on each end, identical
+positive first gaps and IPI fields in [1, 7] ms. Of 557 decisions,
+421 abstain at or below 0.10 ms. For scoring, both versions must
+reach click four with matching positive second and third gaps and
+valid IPIs in slots 3 and 4. Of 421 unflagged cases, eight are short
+and six fail gap agreement, leaving 407 potential controls alongside
+the 127 scorable warnings.
+
+Expect 60/127 hits from 136 warnings, 54/115 with substitutes,
+29/57 without reuse, 23/45 with stable openings and 21/34 with strict
+marks. The [post hoc direction check](pulse-repeat-control.md) gives
+44/65. All five tests should pass. No manual choices. The optional
+`--details` lists each S01 endpoint pair, its status, both changes
+when measurable, substitute hits/count for scored warnings and the
+[#176](https://github.com/DenisSergeevitch/whales2human/pull/176)
+disagreement marker. Row numbers start at one after the header.
+The script checks the earlier 144-window digest, 75 full matches and
+27 distinct disagreements only after scoring. A pulse difference alone
+cannot justify changing a caller label.
 
 ## Remote voice test
 
@@ -1679,6 +1843,19 @@ empty variant has no score line.
 [T02 · lead runs](lead-runs/README.md) tests the next two pairs after
 a switch, revisits the earlier entry forecast and audits source assignments
 on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
+
+## Alternating voices
+
+[Plan](alternating-voices-plan.md) · [replay](alternating_voices.py) · [results and limits](../theories/current/alternating-voices.md) · [PR #176](https://github.com/DenisSergeevitch/whales2human/pull/176).
+
+Use [S01](../SOURCES.md#s01-dominica-dialogues) from [Start with one file](#start-with-one-file) and the [S19A table](https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv) credited in [SOURCES](../SOURCES.md#s19a-retagged-deployment). Save the original files outside the checkout under `D`. Python 3.11+ standard library, tested on 3.12.16.
+
+```sh
+python3 -I experiments/alternating_voices.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --details
+python3 -B -m unittest discover -s experiments -p 'test_alternating_voices.py'
+```
+
+Both file hashes and the 144 scored row tuples from [#24](https://github.com/DenisSergeevitch/whales2human/pull/24) are checked. No other branch, network or manual assignments are required. Expect 75 matched, 17 supporting the recorded grouping, 36 disagreements and 22 unresolved. Neither control grouping passes in any window. The callers remain unidentified. With `--details` each line starting with `cue` gives the S01 data row of the third call, link status, then grouping and classification for full and early medians. A dash indicates no usable measurement.
 
 ## Same or different caller
 
