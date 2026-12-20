@@ -63,7 +63,7 @@ No public release from 2023–2026 adds new, independent sperm whale encounters 
 | Data | Licence and access | Why it is not yet a new encounter |
 | --- | --- | --- |
 | Zaffina et al. 2026, [sperm-whale-foraging-tactics](https://github.com/nplresearch/sperm-whale-foraging-tactics) v1.0.0 | Derived data CC BY 4.0, code MIT, open | DSWP 2014–2018 tags, plus 336 buzzes from 2024 CETI tags. Pseudonymised, with no absolute times and no codas. The providers keep the crosswalk to field IDs private |
-| Project CETI [coda-vowel-phonology](https://github.com/Project-CETI/coda-vowel-phonology) (OSF 9t6qu) | No licence stated | Same DSWP tags as S22. A second label source, not new whales |
+| Project CETI [coda-vowel-phonology](https://github.com/Project-CETI/coda-vowel-phonology) (OSF 9t6qu) | No licence stated | Same DSWP tags as S19A. A second label source, not new whales |
 | Hersh et al. 2026, Mediterranean codas, [osf.io/w39rm](https://osf.io/w39rm/) | CC BY-SA 4.0, open | No caller and no start times within a recording. Claimed by #28 |
 | Pérez-Jorge, Oliveira et al. 2024, Azores dive metrics, [PANGAEA 964726](https://doi.org/10.1594/PANGAEA.964726) | CC BY 4.0, open | 12 tags, none overlapping in time |
 | CETI birth video, [doi:10.7910/DVN/SWIHAN](https://doi.org/10.7910/DVN/SWIHAN) | CC BY-NC-ND 4.0, guestbook | The S05 encounter again, with listener positions |
