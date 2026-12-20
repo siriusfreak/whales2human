@@ -871,7 +871,7 @@ A second implementation written only from the [plan](dive-anchored-plan.md) gave
 .venv/bin/python -I experiments/other_voice_strokes.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
 ```
 
-Expect 12 tags and 150 other-voice cues: X −0.521, p 0.5720. The own-call decoy gives 152 cues, p 0.4398. Verdict *FAIL*. A second implementation written from the [plan](other-voice-strokes-plan.md) gave p 0.539.
+Expect 12 tags and 154 other-voice cues: X −0.515, p 0.5715. The own-call decoy gives 154 cues, p 0.3766. Verdict *FAIL*. `--onset-exclusion` reruns the earlier onset-based reference exclusion as a sensitivity: 150 cues, p 0.5720. A second implementation written from the [plan](other-voice-strokes-plan.md) gave p 0.539.
 
 ## Contributions
 

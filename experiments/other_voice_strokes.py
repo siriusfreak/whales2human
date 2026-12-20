@@ -29,7 +29,7 @@ def episodes(ts):
     return kept
 
 
-def run_tag(tag, rows, sig, s06):
+def run_tag(tag, rows, sig, s06, exclusion="end"):
     date = next(r["date"] for r in rows if r["tag"] == tag)
     T = pf.Tag(Path(s06) / f"sw{date[2:4]}_{tag[2:]}prh10.mat")
     if np.mean(T.p[T.usable] < -5) > 0.01:
@@ -38,7 +38,10 @@ def run_tag(tag, rows, sig, s06):
     mine = [r for r in rows if r["tag"] == tag and r["ipi"] is not None]
     other = [(r["t"], r["t"] + r["dur"]) for r in mine if not r["focal"] and abs(r["ipi"] - F) > 0.10]
     own = [(r["t"], r["t"] + r["dur"]) for r in mine if r["focal"] and abs(r["ipi"] - F) <= 0.10]
-    allc = np.array([int(round(FS * r["t"])) for r in rows if r["tag"] == tag] + [-10 ** 9])
+    if exclusion == "end":  # planned: cue times (coda ends) of both cue kinds
+        allc = np.array([int(round(FS * e)) for _, e in other + own] + [-10 ** 9])
+    else:  # sensitivity: onsets of every coda on the tag
+        allc = np.array([int(round(FS * r["t"])) for r in rows if r["tag"] == tag] + [-10 ** 9])
     n = len(T.p)
 
     def ok(i):
@@ -85,7 +88,7 @@ def excess(recs, seed):
     return X, float(np.mean(null >= X - 1e-12))
 
 
-def main(s22, s06):
+def main(s22, s06, exclusion="end"):
     rows = ir.load(s22)
     with open(s22, newline="", encoding="utf-8") as f:
         dur = {n: float(r["Duration"]) for n, r in enumerate(csv.DictReader(f), start=2)}
@@ -102,7 +105,7 @@ def main(s22, s06):
         if tag not in sig:
             print(f"{tag}  excluded: no voice signature")
             continue
-        res, why = run_tag(tag, rows, sig, s06)
+        res, why = run_tag(tag, rows, sig, s06, exclusion)
         if res is None:
             print(f"{tag}  excluded: {why}")
             continue
@@ -132,8 +135,13 @@ def main(s22, s06):
         print(f"  {t} ({bt[t][0]['date']}): {len(bt[t])} cues, X {x:+.3f}")
     if bt:
         top = max(bt, key=lambda t: len(bt[t]))
-        Xs, ps = excess([r for r in recs if r["tag"] != top], 4)
+        Xs, ps = excess([r for r in recs if r["tag"] != top], 2)  # planned seed for other-voice cues
         print(f"  Without {top}: X {Xs:+.3f}, p {ps:.4f}")
+    bd = defaultdict(list)
+    for r in recs:
+        bd[r["date"]].append(r)
+    for dt in sorted(bd):
+        print(f"  date {dt}: {len(bd[dt])} cues, X {sum(r['y'] - r['E'] for r in bd[dt]):+.3f}")
     (Xo, po, mo, no), (Xw, pw, mw, nw) = res["other"], res["own"]
     print(f"  Tags with >=5 other-voice cues: {elig}, X > 0 on {pos}")
     if po < 0.05 and elig and pos / elig >= 0.6 and mo > mw:
@@ -148,4 +156,8 @@ def main(s22, s06):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    if "--onset-exclusion" in sys.argv:
+        print("SENSITIVITY: references excluded within 30 s of every coda onset on the tag")
+        main(sys.argv[1], sys.argv[2], "onset")
+    else:
+        main(sys.argv[1], sys.argv[2])
