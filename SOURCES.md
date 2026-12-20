@@ -32,6 +32,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
 | 2026-12-20 | @vezmenov · [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) | [T02 / #5](theories/failed/latest-gap.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) first worksheets from [W03](discoveries/paired-starts.md) sources. Score successive first gaps by local focal role, including alternate views and a disputed-sheet check. [Correction](theories/failed/latest-gap.md#checking-both-tags) checks complete gap vectors on both tags before choosing a view. May unchanged. No new external data. |
+| 2026-12-20 | @TeaOwl [#61](https://github.com/DenisSergeevitch/whales2human/pull/61) | [T02](theories/failed/gap-change.md) | Reused [S01](#s01-dominica-dialogues) launch dialogues on March 2 and 26, 2015. Grouped local roles by recording, screened onset times and durations, compared changes between the first two gaps. On the other five development dates used all gaps to screen cross-tag matches and checked role assignments. |
+| 2026-12-20 | @TeaOwl [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) | [T02 Hawaii pace](theories/current/hawaii-pace.md) | Reused [S08](#s08-hawaiian-array), all three October minutes from [F01](theories/failed/rapid-invitation.md#hawaii) and three July minutes from [#55](experiments/pacific-arrival.sha256). No independent encounters added. Measured delays, assigned paths and compared periods. |
 | 2026-12-20 | @siriusfreak · [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) | [Voice marker](theories/current/voice-marker.md), [W02 caveat](discoveries/dive.md) | [S19A](#s19a-retagged-deployment) · Per-click inter-pulse intervals, wearer names and focal flags for 3,933 codas. [S01](#s01-dominica-dialogues) · Row join for the launch locators. Counts and medians only; no rows redistributed. |
 | 2026-12-20 | @siriusfreak · [#77](https://github.com/DenisSergeevitch/whales2human/pull/77) | [W03 voice check](discoveries/paired-starts.md#voice-check) | [S19A](#s19a-retagged-deployment) · Click IPIs of 12 W03 rows. [S01](#s01-dominica-dialogues) · Row join. [S04](#s04-may-recordings) · Audio `sw140b_Coda_27.flac` and its worksheet IPI column for a failed waveform check; no audio redistributed. |
 
@@ -89,6 +91,15 @@ The [W03 array test](theories/failed/vertical-order.md) uses the same team's sep
 
 [T02](theories/current/pacific-arrival.md) uses the [survey workbook](https://storage.googleapis.com/noaa-pifsc-bioacoustic/metadata/DCLDE2020%20DetectionData.xlsx) and six-channel audio on nine other dates. [Detection and sighting identifiers, dates and workbook hash](experiments/pacific-arrival-plan.md) · [Original FLAC names and SHA-256](experiments/pacific-arrival.sha256). We filtered samples, matched waveforms by relative arrival and compared predicted gaps. These assignments and timing summaries are ours. Link to the archive for the recordings and metadata.
 
+[Hawaii pace](theories/current/hawaii-pace.md) uses the same NOAA release
+(accessed 2026-12-20), [six FLAC hashes](experiments/hawaii-pace.sha256)
+and [DCLDE2020 DetectionData.xlsx](https://storage.googleapis.com/noaa-pifsc-bioacoustic/metadata/DCLDE2020%20DetectionData.xlsx)
+(SHA-256 `ab8d868a0ba0c9f9485bf46f5d6c12d98cfba4ef405680c3b5ecbb4c6e43895c`).
+Used the 1705 and 1706 Array sheets for spacing and odontocete detection
+sheets for encounter and species codes. No audio or survey tracks bundled.
+October 28 20:40 through 20:42 UTC overlaps both F01 sets (266).
+July 16 03:50 through 03:52 UTC matches three #55 hashes (53).
+
 ## S09 WhaleSonic
 
 **Jörg Rychen, Arvid Berg, Jerome Cohen, Isabel Driscoll, Alexander Eckerle, Valeria Falletta, Olga Filatova, Lena Gies, Pascale Hatt, Adrian Hiss, Franziska Krimmer, Corinna Lorenz, Joseph Mine, Charlotte Mommsen, Florian Schmidt, Rik Ubaghs, Kaja Wierucka and Richard Hahnloser**. [WhaleSonic, hydrophone array recordings of cetaceans in northern Norway, 2023–2024](https://doi.org/10.3929/ethz-b-000722140), ETH Zurich (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). F01 compares relative arrivals measured from the 2 January 2024 18:18:30 UTC excerpt. The time differences and interpretation are ours.
@@ -125,6 +136,7 @@ the guide are unclear. We link to it and use no toolbox code.
 T-58 uses focal assignment, local roles, REC, start times and click intervals for 106a, 114b, 119b, 061b, 078a, 085a, 090a and sw103a, plus simultaneous tags only to flag duplicate credits.
 
 [T-49](https://github.com/DenisSergeevitch/whales2human/pull/49) also uses sw119a, sw119b, sw078a, sw078c, sw090a and sw090b. Check both focal flags by tag, onset and four gaps at S01 precision. Of 254 views, 250 agree and four have no match. The primary comparison is undirected. These labels describe the same S01 recordings and add no independent encounters. The repository README mentions MIT, its LICENSE specifies Apache 2.0 and separate terms for the CSV are unclear. No source data are redistributed.
+
 [T-71](theories/current/voice-marker.md) ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)) uses the same file (same SHA-256) for all 23 tags. It reads `Tag`, `TsTo`, `REC`, `nClicks`, `ICI1`–`ICI40`, `Focal`, `Whale`, `Name`, `IDN`, `Date` and the per-click inter-pulse intervals `IPI1`–`IPI40`. `65535` is treated as missing, and Hebrew month names in `Date` as March and May. Counts and medians only. Earlier drafts of #71 called this file S19A; it is the same source and the same observations as the T-58 subset, so they are not independent samples.
 
 ## S58B Spectral labels
