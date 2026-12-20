@@ -1,7 +1,7 @@
 """Matched-rate listener test: Stage 1 on a known response, Stage 2 on partner calls. See matched-rate-plan.md.
 
     python -I experiments/matched_rate.py "$D/S23/spermwhale_sonar_state_series.csv" \
-        "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+        "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
 
 Needs NumPy and SciPy. Stage 2 reuses the cue and stroke definitions of partner_fluke.py (#76).
 """

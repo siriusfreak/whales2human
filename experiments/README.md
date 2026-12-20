@@ -392,7 +392,7 @@ Expect **5 eligible partner episodes, O 3, E 1.17, P(X>=O) 0.0743**, and the ver
 [A partner's call did not make the listener swim more](../theories/failed/partner-strokes.md) uses the inputs of the [positive control](#positive-control) and the [partner-stroke test](#partner-call-and-fluke-strokes). It imports `partner_fluke.py` and `positive_control.py` from this folder.
 
 ```sh
-.venv/bin/python -I experiments/matched_rate.py "$D/S23/spermwhale_sonar_state_series.csv" "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+.venv/bin/python -I experiments/matched_rate.py "$D/S23/spermwhale_sonar_state_series.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
 ```
 
 Expected output:
