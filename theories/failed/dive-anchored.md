@@ -12,7 +12,7 @@ The [plan](../../experiments/dive-anchored-plan.md) was frozen before any voice 
 | Any other voice (0/1) | 2 of 78 | 2.75 | 0.83 / 0.44 |
 | Wearer's own codas (descriptive) | in 1 of 78 | about 0.38 per window | lower p about 0.08 |
 
-- **Dives.** 139 surface stays of at least 3 minutes ended in a dive. 63 abstained for lack of 2 longer matched stays.
+- **Dives.** 141 surface stays of at least 3 minutes ended in a dive. 63 abstained for lack of 2 longer matched stays.
 - **By date.** Of 10 dates with at least 3 dives, the sum is positive on 1 and negative on 4.
 - **Driver.** The positive total comes from one dive on sw061b (2 March 2015), with 47 codas in its last 2 minutes. Without that tag, S = −2.4.
 - **Verdict:** **B** (no excess beyond time at the surface).
