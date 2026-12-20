@@ -1,5 +1,7 @@
 # T01 · Does the other tagged whale's call start the listener swimming?
 
+> **Update.** A [matched-rate design](../failed/partner-strokes.md), checked first on a documented response, scored 32 of these calls and found no excess stroking (p = 0.70). This question is retired for these tags.
+
 **Short answer: inconclusive.** We could test only **5** calls in which the caller was confirmed by voice and the listener was resting near the surface. The plan required 15. In all 5, the caller was already swimming. The test cannot separate a cue from a departure both whales had already begun.
 
 ## Why this test
