@@ -362,6 +362,40 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## Overlap without roles
+
+[T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).
+In external D use the [S01](../SOURCES.md#s01-dominica-dialogues) dialogues
+and [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from
+[Other recordings](#other-recordings) following [inputs.sha256](inputs.sha256).
+Add only the 33 [S62R](../SOURCES.md#s62r-remote-codas) Remote XLS files
+from [paired-opening.sha256](paired-opening.sha256). Python 3.14.8.
+
+```sh
+python3 -m venv "$D/roles-env"
+P="$D/roles-env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2
+"$P" -I experiments/role_free.py "$D" --details
+```
+
+Expect 663/374.72542 after the directional screen, 665/653.72198
+without labels or screening. The first free track crosses 1.77 in
+999/999 draws, keeping original roles where possible in 1/999.
+Each pair line gives file, earlier and later rows (including CSV
+headers, XLS without header), labels (zero for anonymous), elapsed
+seconds and whether retained for the directional comparison. File
+lines give group, day or name, file, mark count, span in seconds
+and counts of possible copies and close starts. For anonymous data
+the directional comparison is unused.
+
+A separate directed-pair enumeration using exact fractions for
+the expectations matched all 3,047 pairs across the tables. For a
+hand check, two equal one-second marks in a five-second segment have
+two chances of 1/5 each. A single observed overlap gives a ratio of
+2.5 if assigned different tracks. A separate simulation using sorted
+endpoints, occupied-track sets and the same random uniforms matched
+the four distributions and threshold counts.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
