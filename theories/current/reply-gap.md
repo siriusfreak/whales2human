@@ -2,7 +2,7 @@
 
 **Question.** Sharma et al. (2024) call a coda that another whale starts within 2 s of the previous one a "turn". Under a within-whale null, such quick replies are *rarer* than chance (Cordivari 2026). Is that a real timing rule, or an artefact of sound travel time?
 
-**Answer from tags.** It is real in the direction that carries no travel time. When the tagged whale itself replies, the tag records its true gap after hearing the other call. Those quick replies occur at **0.49 times the chance rate** (95 % date interval 0.36–0.61). When another whale replies, the rate is the same (0.50). Overlaps occur at 1.7 times chance in both directions. Whales either overlap or wait more than about 2 s. The gap is in the timing, not in the recording.
+**Answer from tags.** It is real in the direction that carries no travel time. When the tagged whale itself replies, the tag records its true gap after hearing the other call. Those quick replies occur at **0.49 times the chance rate** (95 % date interval 0.36–0.61). When another whale replies, the rate is the same (0.50). Whales wait more than about 2 s. Overlaps look 1.7 times more common than chance, but that part depends on codas that start almost together with the wearer's (see the addendum below). The gap is in the timing, not in the recording.
 
 ## Why a tag can tell
 
@@ -47,10 +47,23 @@ The [plan](../../experiments/reply-direction-2018-plan.md) was frozen before any
 - **Limits.** There are two dates and three tags, and the bootstrap over recordings is optimistic.
 - **Independent check.** A second implementation written only from the plans gave W 0.638 and N 0.810, with the same verdict.
 
+## Addendum · near-coincident codas: not echoes; the overlap excess is fragile
+
+The [plan](../../experiments/near-overlap-plan.md) was frozen before the comparison. It looks at the 440 "other" codas (with an IPI) that start within 0.5 s of a wearer coda.
+
+- **Not echoes.** A reflection would copy the wearer coda's gaps. None of the 440 does (0 %), including the 114 that start within 0.1 s. Even a 5 ms tolerance finds none.
+- **A small mislabel excess.** 38.0 % of near codas sound like the wearer (within 0.10 ms), against 32.8 % of the other codas (ratio 1.16, one-sided Fisher p = 0.023). That is far below the twofold threshold. **Planned verdict: inconclusive.** A third of all "other" codas lie within 0.10 ms of the wearer anyway, so the voice test is weak on several tags.
+- **Effect on the result** (computed by the independent implementation):
+  - Removing the 167 same-voice near codas leaves turns at 0.56 and 0.57 (verdict still A).
+  - Removing all 446 near codas leaves turns at 0.67 and 0.70.
+  - The overlap excess, however, falls from about 1.7 to 1.4–1.5, and to 0.8–0.94 without all near codas.
+  - **The turn depletion is robust; the overlap excess depends on these near codas.**
+- **Independent check.** A second implementation written only from the plans reproduced every count.
+
 ## What this means
 
 - "Turn-taking within 2 s" should not be used as evidence that whales answer each other promptly. In these data they do the opposite.
-- The pattern is "overlap, or wait", and it holds for the tagged whale's own timing. This is a timing rule about *when* to call, not evidence about meaning.
+- The robust part is "wait": quick replies at 0.25–2 s are depleted, including for the tagged whale's own replies. The "overlap" excess is not robust (see the addendum). This is a timing rule about *when* to call, not evidence about meaning.
 - The same recordings as S01 are re-used here. This is a reproduction and a new control, not a replication. A replication needs new encounters.
 
 **Next test.** Score the same split, frozen, on tags not in S19A: S04 May 2018 tag worksheets or new CETI tags. Measure caller–listener distance where two tags overlap, to bin replies by range as in meerkat studies ([LITERATURE.md](../../LITERATURE.md)).

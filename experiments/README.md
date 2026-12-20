@@ -514,6 +514,22 @@ Uses the 27 [S04](../SOURCES.md#s04-may-recordings) worksheets above, checked ag
 
 The second implementation, written from the [plan](reply-direction-2018-plan.md), gave 0.638 and 0.810 because it uses its own random stream.
 
+## Near-coincident codas
+
+```sh
+python3 -I experiments/near_overlap.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect:
+
+- 440 near codas, 38.0 % same voice;
+- 1,866 far codas, 32.8 %;
+- Fisher p 0.02323;
+- 0 gap copies;
+- verdict *INCONCLUSIVE*.
+
+[Plan](near-overlap-plan.md).
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
