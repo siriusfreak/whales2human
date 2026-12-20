@@ -25,6 +25,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) | [T-58](theories/current/spectral-entry.md) | Reuse [S06](#s06-depth-and-posture) from W02 and [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Match [S58B](#s58b-spectral-labels) labels and timing types to pressure, pitch and starts on eight dates. |
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
 | 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
+| 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @siriusfreak · [#89](https://github.com/DenisSergeevitch/whales2human/pull/89) | [Positive control](theories/failed/positive-control.md) | [S23](#s23-norway-sonar-states) · Per-minute buzz, state and exposure labels of 12 tagged whales; counts only, no rows redistributed. |
 | 2026-12-20 | @siriusfreak · [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) | [Voice marker](theories/current/voice-marker.md), [W02 caveat](discoveries/dive.md) | [S19A](#s19a-retagged-deployment) · Per-click inter-pulse intervals, wearer names and focal flags for 3,933 codas. [S01](#s01-dominica-dialogues) · Row join for the launch locators. Counts and medians only; no rows redistributed. |
 | 2026-12-20 | @siriusfreak · [#76](https://github.com/DenisSergeevitch/whales2human/pull/76) | [T01 partner strokes](theories/current/partner-fluke.md) | [S06](#s06-depth-and-posture) · Depth and whale-frame acceleration of eight tags (sw14_119a/b, sw15_078a/c, sw15_090a/b, sw15_091a/b) for stroke onsets; no sensor traces published. [S19A](#s19a-retagged-deployment) · Links, focal labels and voices as in #71. |
@@ -124,6 +125,26 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 [dswp-2014-2016-retagged-maor-2025.csv](https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv), SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. We use `Tag`, `TsTo`, `REC`, `nClicks`, `ICI1`–`ICI40`, `Focal`, `Whale`, `Name`, `IDN`, `Date` and `IPI1`–`IPI40`. `65535` is treated as missing, and Hebrew month names in `Date` as March and May. Terms are unclear: the LICENSE file is Apache 2.0, and the README says MIT. We link to the file and publish aggregate counts and medians only. We did not open or run the repository notebook. Other open PRs cite this table under S13, S14 or S19A. We use S19A to avoid a collision. The maintainer may merge the IDs.
 ## S23 Norway sonar states
 **Saana Isojunno, Charlotte Curé, Petter H. Kvadsheim, Frans-Peter A. Lam, Peter L. Tyack, Paul J. Wensveen and Patrick J. O. Miller**. [Sperm whales reduce foraging effort during exposure to 1–2 kHz sonar and killer whale sounds](https://doi.org/10.1890/15-0040), *Ecological Applications* (2016). Data: [doi:10.5061/dryad.241m4](https://doi.org/10.5061/dryad.241m4), version 1, [CC0](https://spdx.org/licenses/CC0-1.0.html). It is mirrored on [Zenodo record 5014421](https://zenodo.org/records/5014421), because Dryad's download endpoint refused automated requests. `spermwhale_sonar_state_series.csv`: MD5 `a1373c1f66e75b8287e298f1e1e8eb6a` (as listed by Dryad), SHA-256 `a799d02b8ef790b66005969f33911f926817a714216d50e3bd691a710e8e6797`. The 3S Norwegian–Dutch–French–UK research team collected the tag data, which the authors processed into per-minute states. We use `tagid`, `sfromtot`, `buzz`, `state` and `experiment` as a positive control for our own test design. No sperm whale coda data are involved.
+
+## S82R Recording identifiers
+
+**Roee Diamant, David F. Gruber, Shane Gero and Gašper Beguš**,
+[Evidence for the influence of shipping underwater radiated noise on sperm whale coda structure](https://doi.org/10.1016/j.ecoinf.2026.103881)
+(2026). Project CETI [Results.xlsx](https://github.com/Project-CETI/Database-for-ship-noise/blob/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx),
+SHA-256 `eafc86ec9aa42ecdfee20407cf0fd3b76e8719639d92e3a7e447365044d7bd29`.
+Use the recording identifiers in `allcodas` for historical
+[S01](#s01-dominica-dialogues) codas and check the keys, units,
+dates, individual codes, click counts and first gaps. The independent
+calculation uses the workbook intervals. No noise estimates used.
+No separate license found in this repository at the linked revision.
+Use original links only. Neither dataset is redistributed.
+
+Credit the Dominica Sperm Whale Project for field collection and
+attribution. For methods and limitations see **Shane Gero, Hal
+Whitehead and Luke Rendell**, [Individual, unit and vocal clan level identity cues in sperm whale codas](https://doi.org/10.1098/rsos.150372)
+(2016). Used for attribution context only. Sharma et al. and
+Diamant et al. provide the two linked releases. The cross-day
+comparison is our reanalysis.
 
 ## Adding credit
 
