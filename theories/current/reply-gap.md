@@ -1,4 +1,4 @@
-# Whales avoid replying within two seconds, and travel time does not explain it
+# T-124 · Whales avoid replying within two seconds, and travel time does not explain it
 
 **Question.** Sharma et al. (2024) call a coda that another whale starts within 2 s of the previous one a "turn". Under a within-whale null, such quick replies are *rarer* than chance (Cordivari 2026). Is that a real timing rule, or an artefact of sound travel time?
 

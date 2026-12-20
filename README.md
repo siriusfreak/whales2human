@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged. The [voice marker audit](theories/current/voice-marker.md) ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)) adds a caller caveat to [W02](discoveries/dive.md#how-we-read-the-tag). Its rows 2100 and 2152 lack the labelled wearer's voice. It promotes no discovery. A [reply-direction test](theories/current/reply-gap.md) (PR pending) shows that the shortage of replies within 2 s is not a sound-travel artefact. It stays an open question until new encounters are tested.*
+*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged. The [voice marker audit](theories/current/voice-marker.md) ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)) adds a caller caveat to [W02](discoveries/dive.md#how-we-read-the-tag). Its rows 2100 and 2152 lack the labelled wearer's voice. It promotes no discovery. A [reply-direction test](theories/current/reply-gap.md) ([#124](https://github.com/DenisSergeevitch/whales2human/pull/124)) shows that the shortage of replies within 2 s is not a sound-travel artefact. It stays an open question until new encounters are tested.*
 
 ## How to join the research
 
