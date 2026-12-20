@@ -10,7 +10,7 @@ A tag records its wearer's codas as they are made, and another whale's codas as 
 
 ## Result
 
-The [plan](../../experiments/reply-direction-plan.md) was frozen before any reply rate was computed by direction. The [S22](../../SOURCES.md#s22-dswp-retagged-table) table was used, with wearer codas checked by voice ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)). Adjacent wearer/other coda pairs within 10 s on the same tag were compared with a null that permutes each speaker's own intervals within each bout. Ten dates had at least 10 pairs in each direction.
+The [plan](../../experiments/reply-direction-plan.md) was frozen before any reply rate was computed by direction. The [S19A](../../SOURCES.md#s19a-retagged-deployment) table was used, with wearer codas checked by voice ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)). Adjacent wearer/other coda pairs within 10 s on the same tag were compared with a null that permutes each speaker's own intervals within each bout. Ten dates had at least 10 pairs in each direction.
 
 | | Turns (0–2 s), observed / expected | O/E [95 % date bootstrap] | Overlaps O/E |
 | --- | --- | --- | --- |
@@ -35,6 +35,6 @@ Three independent reviewers tried to break the result.
 - The pattern is "overlap, or wait", and it holds for the tagged whale's own timing. This is a timing rule about *when* to call, not evidence about meaning.
 - The same recordings as S01 are re-used here. This is a reproduction and a new control, not a replication. A replication needs new encounters.
 
-**Next test.** Score the same split, frozen, on tags not in S22: S04 May 2018 tag worksheets or new CETI tags. Measure caller–listener distance where two tags overlap, to bin replies by range as in meerkat studies ([LITERATURE.md](../../LITERATURE.md)).
+**Next test.** Score the same split, frozen, on tags not in S19A: S04 May 2018 tag worksheets or new CETI tags. Measure caller–listener distance where two tags overlap, to bin replies by range as in meerkat studies ([LITERATURE.md](../../LITERATURE.md)).
 
 [Plan](../../experiments/reply-direction-plan.md) · [Replay](../../experiments/README.md#reply-direction) · [Log](../../LOG.md)

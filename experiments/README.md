@@ -368,10 +368,10 @@ After the plan was frozen we found 342 click IPIs of `65535`, a missing-value co
 
 ## Reply direction
 
-[Whales avoid replying within two seconds](../theories/current/reply-gap.md) uses the S22 table (download as in the [voice marker audit](#voice-marker-audit)). Standard library only; about 10 s.
+[Whales avoid replying within two seconds](../theories/current/reply-gap.md) uses the S19A table (download as in the [voice marker audit](#voice-marker-audit)). Standard library only; about 10 s.
 
 ```sh
-python3 -I experiments/reply_direction.py "$D/S22/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/reply_direction.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 ```
 
 Expect, on 10 dates:

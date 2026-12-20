@@ -1,6 +1,6 @@
 """Split reply timing by direction relative to the tag. Implements reply-direction-plan.md. Standard library only.
 
-    python3 -I experiments/reply_direction.py "$D/S22/dswp-2014-2016-retagged-maor-2025.csv"
+    python3 -I experiments/reply_direction.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 """
 import csv
 import math
