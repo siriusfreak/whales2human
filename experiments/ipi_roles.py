@@ -2,7 +2,7 @@
 
 Implements the frozen plan in ipi-roles-plan.md. Standard library only.
 
-    python3 -I experiments/ipi_roles.py "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" \
+    python3 -I experiments/ipi_roles.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" \
         [--dialogues "$D/S01/sperm-whale-dialogues.csv"] [--rows]
 """
 import argparse
