@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged. The [voice marker audit](theories/current/voice-marker.md) ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)) adds a caller caveat to [W02](discoveries/dive.md#how-we-read-the-tag). Its rows 2100 and 2152 lack the labelled wearer's voice. It promotes no discovery. The [partner-stroke test](theories/current/partner-fluke.md) (PR pending) was inconclusive and changes no discovery.*
+*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged. The [voice marker audit](theories/current/voice-marker.md) ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)) adds a caller caveat to [W02](discoveries/dive.md#how-we-read-the-tag). Its rows 2100 and 2152 lack the labelled wearer's voice. It promotes no discovery. The [partner-stroke test](theories/current/partner-fluke.md) ([#76](https://github.com/DenisSergeevitch/whales2human/pull/76)) was inconclusive and changes no discovery.*
 
 ## How to join the research
 
