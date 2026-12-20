@@ -160,6 +160,48 @@ python3 -m venv "$D/overlap-env"
 
 [Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
 
+## Recipient acceleration
+
+[T-18](../theories/failed/acceleration.md) tests a [fixed increase](acceleration-plan.md)
+in the forecast of movement by the whale wearing the tag. Use the
+[S01 download above](#start-with-one-file) and seven [Jacobs et al. S06
+version 2](../SOURCES.md#s06-depth-and-posture) files. In the archive's
+Files list download these individual MATLAB files into `$D/S06`.
+See [S18](../SOURCES.md#s18-tag-fields) for the acceleration fields.
+
+```text
+sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119aprh10.mat
+sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_085aprh10.mat  sw15_090aprh10.mat
+```
+
+From the repository root, with `D` set as above, use a clean Python 3.13
+environment. Tested with 3.13.14. The [script](acceleration.py) checks all eight files against
+[inputs.sha256](inputs.sha256). No manual event selection is required.
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install numpy==2.4.6 scipy==1.15.3
+.venv/bin/python -I experiments/acceleration.py "$D" --events
+```
+
+Both comparisons use mean squared log error averaged equally across dates.
+
+- **Fixed +25% adjustment, 64 fast openings.** The adjustment improved 26
+  forecasts and worsened 38. Error rose from **0.399618** with prior movement
+  and activity to **0.428788** with the adjustment.
+- **Fitted effect, all 376 eligible cases.** The sensitivity analysis estimated
+  the effect of a fast opening on the training dates and evaluated it on the
+  held-out date in each fold. Error was **0.393783** at baseline and
+  **0.393778** with the fitted effect.
+
+The rotation upper tail for the fixed rule is **0.5086**. Two further rotations
+challenge subsets on the same dates. Omit `--events` to hide the individual
+rows. Each row gives the S01 locator (header is row one), fast status, absence
+of nearby competing marks, whether all four gaps reach 15 ms, the recent to
+earlier activity ratio, observed log activity, three log forecasts and gain.
+Negative gain marks a loss. This reconstructs the test given the published
+role labels, processed sensors and W02 release cutoffs.
+
 ## Two-buoy pace test
 
 [Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).
@@ -412,6 +454,18 @@ in seconds since midnight July 18 UTC, cue, outcome and the six
 probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
+
+## Next opening
+
+[PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and all 27 [S04](../SOURCES.md#s04-may-recordings) worksheets from [Other recordings](#other-recordings) under the external directory `D`. The script verifies their hashes. No audio or manual reassignment is needed. From the root with Python 3.11+ run
+
+```sh
+python3 -m venv "$D/gap-env"
+"$D/gap-env/bin/python" -m pip install xlrd==2.0.2
+"$D/gap-env/bin/python" -I experiments/next_gap.py "$D" --details
+```
+
+[Expected scores](../theories/failed/latest-gap.md) after the source audit are 213 returns at 46.4600 and 34.9210 ms (216 alternate). The script first prints 47 candidate links with 90 flagged rows across tags, then both original runs, both audited runs and the two unchanged May runs. Original scores are 215 returns with context and updated errors of 44.3280 and 32.8560 ms, then 61 May returns at 37.1698 and 44.6194 ms. Details include row numbers (header = 1), unscored issues, time from A2 to B1 and all errors. The [plan](next-gap-plan.md) includes the secondary checks. Only the first eligible cue after the previous wearer start counts, even when the five seconds elapse unscored. A separate recount by grouping on the next wearer start and computing errors directly from the five locators agreed across the four runs.
 
 ## Spectral entry test
 
