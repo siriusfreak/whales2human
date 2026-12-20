@@ -40,7 +40,7 @@ Without 31 March: 14 calls, p = 0.93. The caller was already stroking before 31 
 
 - In these data, a call from the other tagged family member did not change how much the listener swam over the next 30 s, beyond what its depth and movement already predicted.
 - The calibration used a different response: foraging, in one-minute bins, after loud sounds. A subtler coda effect on swimming could be smaller than the one this design detected.
-- Calls from **untagged** whales were followed by more stroking than expected (exploratory). The pattern is 9 calls on one day and two listeners. Two of them fall within about 2 s of a partner call. It could reflect approaching whales rather than a message. It needs its own plan and new days.
+- Calls from **untagged** whales were followed by more stroking than expected (exploratory; **not confirmed** on 12 other tags, see [other-voice strokes](other-voice-strokes.md)). The pattern is 9 calls on one day and two listeners. Two of them fall within about 2 s of a partner call. It could reflect approaching whales rather than a message. It needs its own plan and new days.
 - Three days, six tags and one social unit. Not a statement about the species.
 
 **Next test.** Freeze the matched design and the third-whale contrast, and score them on two-tag days not used here. [S04](../../SOURCES.md#s04-may-recordings) tag audio or new CETI releases, with voices measured from raw audio.

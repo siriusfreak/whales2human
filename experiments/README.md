@@ -551,6 +551,14 @@ Expect:
 
 A second implementation written only from the [plan](dive-anchored-plan.md) gave the same S. It scored 72 dives, because it dropped tags without a signature.
 
+## Other-voice strokes
+
+```sh
+.venv/bin/python -I experiments/other_voice_strokes.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Expect 12 tags and 150 other-voice cues: X −0.521, p 0.5720. The own-call decoy gives 152 cues, p 0.4398. Verdict *FAIL*. A second implementation written from the [plan](other-voice-strokes-plan.md) gave p 0.539.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
