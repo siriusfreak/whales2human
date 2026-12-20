@@ -115,6 +115,14 @@ python3 -I experiments/w03_voices.py "$D/S22/dswp-2014-2016-retagged-maor-2025.c
 
 The [plan](w03-voices-plan.md) was frozen before any W03 IPI was viewed. Expect 12 joined S01 opportunities, 1 not joined, 6 May abstentions. Rows 1784/1785 are **distinct** (0.3500 ms). Rows 1917/1918 are **ambiguous** (0.0917 ms). Verdict *UNRESOLVED*; no pair is echo-like. A separate recount from the raw columns gave the same click IPIs.
 
+The May pair addendum ([plan](w03-voices-may-plan.md)) needs `sw140b_Coda_27.flac` from the [S04 audio folder](../SOURCES.md#s04-may-recordings) (SHA-256 `d3edd51e6ef61723d626b478cb50713821feb881e2262722135ead9908221ed0`), the matching worksheet, and NumPy, SciPy, `soundfile` and `xlrd==2.0.2`.
+
+```sh
+.venv/bin/python -I experiments/w03_may_ipi.py "$D/S04audio/sw140b_Coda_27.flac" "$D/S04/sw140b_Coda_27.xls"
+```
+
+Expect 3,933 detected clicks. The positive control is **32/74** (fails the 70 % rule), with **14,937** A6/b6 candidates at 6 start times. Verdict *ABSTAIN*. We kept the failed method as frozen rather than retuning it on this clip.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
