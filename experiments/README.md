@@ -441,6 +441,22 @@ Expected output:
 
 A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
 
+## Dive-anchored voices
+
+[Calls were not more common just before a dive](../theories/failed/dive-anchored.md) uses the inputs of the [voice quorum](#voice-quorum).
+
+```sh
+.venv/bin/python -I experiments/dive_anchored.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Expect:
+
+- 78 scored dives, 12 voices against 8.77 expected, S +3.23, upper p 0.2718, lower p 0.7817;
+- any voice: 2 against 2.75;
+- verdict *B (no excess beyond surface time)*.
+
+A second implementation written only from the [plan](dive-anchored-plan.md) gave the same S. It scored 72 dives, because it dropped tags without a signature.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
