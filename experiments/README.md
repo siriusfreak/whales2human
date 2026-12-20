@@ -143,6 +143,23 @@ Expected output:
 
 A second implementation written only from the [plan](matched-rate-plan.md) gave the same counts and verdicts. Its p values differ by under 0.02 because it uses a separate random stream.
 
+## Voice quorum
+
+[Several voices did not precede a listener's dive](../theories/failed/voice-quorum.md) needs the S22 table and the S06 `prh10.mat` files of the 21 listed tags. All 27 S06 checksums are now in [inputs.sha256](inputs.sha256).
+
+```sh
+.venv/bin/python -I experiments/voice_quorum.py "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Expected output:
+
+- 21 quorum cues: 0 departures vs 0.67 expected, p 1.0000.
+- Placebo: 21 cues, 0 vs 0.35.
+- Verdict *FAIL*.
+- The `POST HOC` line (added after the result) gives a base rate of 0.032 per cue: at least 3 departures, a rate ratio of about 4.5, would have been needed for p < 0.05.
+
+A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
