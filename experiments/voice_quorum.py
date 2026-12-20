@@ -1,6 +1,6 @@
 """Do several voices before a dive predict the listener leaving? Implements voice-quorum-plan.md.
 
-    python -I experiments/voice_quorum.py "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+    python -I experiments/voice_quorum.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
 
 Needs NumPy and SciPy. Reuses the voice rules of ipi_roles.py (#71) and the stroke detector of partner_fluke.py (#76).
 """

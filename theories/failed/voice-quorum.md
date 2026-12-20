@@ -4,7 +4,7 @@
 
 ## What we tested
 
-The [plan](../../experiments/voice-quorum-plan.md) was frozen before any departure was computed against voices. For every tag in [S22](../../SOURCES.md#s22-dswp-retagged-table) with a 10 Hz [S06](../../SOURCES.md#s06-depth-and-posture) sensor file (15 of 27 files used here for the first time):
+The [plan](../../experiments/voice-quorum-plan.md) was frozen before any departure was computed against voices. For every tag in [S19A](../../SOURCES.md#s19a-retagged-deployment) with a 10 Hz [S06](../../SOURCES.md#s06-depth-and-posture) sensor file (15 of 27 files used here for the first time):
 
 - **Candidate moments.** Every 10 s in surface intervals (≤ 10 m for ≥ 60 s), with the listener not already tilted down or descending.
 - **Cue.** The first moment per interval with at least 2 distinct other voices in the previous 120 s. Voices are pulse-interval clusters 0.10 ms apart, excluding codas that sound like the wearer ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)).
