@@ -11,7 +11,7 @@ A map of published work and public data relevant to one question: **does a sperm
   - Codas occur in multi-whale exchanges, and overlap more often than chance.
   - Coda form shifts with context: a birth, pilot whales, ship noise.
   - Codas carry about 4 km.
-- **Not established.** That a coda changes what a *different, identified* whale does next. The strongest published claim (WhaleLM) does not separate caller from listener or condition on prior state. No coda playback to sperm whales has been published.
+- **Not established in the works examined here** (some read from abstracts only). That a coda changes what a *different, identified* whale does next. The strongest published claim (WhaleLM) does not separate caller from listener or condition on prior state. No coda playback to sperm whales has been published.
 - **Disputed.** Whether whales "take turns". Under a within-whale null, quick replies within 2 s are *rarer* than chance, not commoner. Our own tags show the same depletion whether or not the measurement includes sound travel time (see the [reply-direction test](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+reply+direction)).
 
 ## 1. Exchanges and timing
