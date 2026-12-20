@@ -1,6 +1,6 @@
 """Does the other tagged whale's call start the listener fluking? See partner-fluke-plan.md.
 
-    python -I experiments/partner_fluke.py "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" [--onsets]
+    python -I experiments/partner_fluke.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" [--onsets]
 
 Needs NumPy and SciPy. Links, voices and signatures follow the voice marker audit (#71).
 """
@@ -31,7 +31,7 @@ def iso(date):
 
 def load_table(path):
     if hashlib.sha256(Path(path).read_bytes()).hexdigest() != TABLE_SHA:
-        raise SystemExit("Unexpected S22 checksum")
+        raise SystemExit("Unexpected S19A checksum")
     rows = []
     with open(path, newline="", encoding="utf-8") as f:
         for n, r in enumerate(csv.DictReader(f), start=2):
