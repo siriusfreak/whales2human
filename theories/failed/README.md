@@ -11,5 +11,8 @@ A failed prediction rules out a particular explanation under particular conditio
 | [A partner's call makes the listener swim](partner-strokes.md) | 32 voice-confirmed calls: no excess stroking beyond the matched situation (p = 0.70), with a design that detected a known response from 10 cues. | Untagged whales' calls preceded more stroking (exploratory, 9 calls, one day). |
 | [Several voices precede a listener's dive](voice-quorum.md) | 0 of 21 quorum moments were followed by a dive within 2 min (0.67 expected). Only an effect above about 4.5 times the base rate is excluded. | Anchor on dives rather than calls; quorum cues fall early in surface intervals. |
 | [F04 · Coda type and dive state replicate](dive-state.md) | The six later dates missed the prespecified significance threshold. | Keep the failed test visible and seek independent encounters. |
+| [F05 · Fast openings predict the listener moving deeper](fast-listener.md) | 0/9 fast vs 2/28 slower. No improvement over movement and activity. | Both movements occurred on one day. Check posture at the first arrival. |
+| [T-11 · A new voice breaks an ongoing rhythm](overlap.md) | The same 12 breaks in 24 pairs. Only five dates gave complete pairs. | Match position and both previous intervals. Account for missing continuations. |
+| [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

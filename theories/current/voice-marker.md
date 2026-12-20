@@ -2,11 +2,11 @@
 
 **Question.** Every recipient test so far treats role `1` on a tag as the whale wearing that tag. Does a physical voice marker, the inter-pulse interval (IPI), confirm that label?
 
-**Short answer.** The planned test was **inconclusive**: only 8 calls could be scored, and all 8 agreed with the label. Two things matter more. The marker is stable for the same whale across deployments. It also **contradicts the wearer label on at least 16 calls on two dates**, including two of the 45 [W02](../../discoveries/dive.md) trips. It cannot settle the 37 double credits of 29 April 2014.
+**Short answer.** The planned test was **inconclusive**: only 8 calls could be scored, and all 8 agreed with the label. Two things matter more. The marker is stable for the same whale across deployments. It also **gives evidence of a possible caller mismatch on at least 16 calls on two dates**, including two of the 45 [W02](../../discoveries/dive.md) trips. It cannot settle the 37 double credits of 29 April 2014.
 
 ## Why a pulse interval identifies a caller
 
-Each sperm whale click is a short train of pulses. The gap between pulses comes from sound bouncing inside the head, so it scales with head length. It stays stable for one animal and differs between animals of different size. The [Assayag et al. table](../../SOURCES.md#s22-dswp-retagged-table) gives an IPI for each click of 3,933 codas recorded on 22 tag deployments of named Dominica whales. We take the median click IPI of each coda.
+Each sperm whale click is a short train of pulses. The gap between pulses comes from sound bouncing inside the head, so it scales with head length. It stays stable for one animal and differs between animals of different size. The [Assayag et al. table](../../SOURCES.md#s19a-retagged-deployment) gives an IPI for each click of 3,933 codas recorded on 22 tag deployments of named Dominica whales. We take the median click IPI of each coda.
 
 This is an audit of who made each call, not a test of a listener. It decides whether the listener tests in this repository rest on a supported premise. [#21](https://github.com/DenisSergeevitch/whales2human/pull/21) showed that some calls carry role `1` on two tags at once. It could not say which credit was wrong.
 
@@ -29,7 +29,7 @@ The checks below were chosen after seeing the planned result. Three independent 
 
 **The marker identifies a returning whale.** Shuffling names over the 18 named signatures never matched the observed mean same-whale difference of 0.025 ms in 20,000 permutations. It cannot separate every pair, though. About 10 % of different-whale pairs lie within 0.058 ms, for example ATWOOD and SAM, or FRUIT and SOURSOP on the same day.
 
-**Fourteen double credits can be resolved, and they contradict one of the two labels.** A call labelled as the wearer on both tags must be wrong at least once. The voice tells which credit to keep.
+**Fourteen double credits point to one of the two wearers (evidence of a likely mismatch, not proof).** A call labelled as the wearer on both tags must be wrong at least once. The voice suggests which credit to keep. Signatures of different whales can lie within 0.06 ms of each other, so this reading is probabilistic.
 
 | Date | Double credits | IPI on both tags | Known voices | Reading |
 | --- | ---: | --- | --- | --- |
@@ -39,7 +39,7 @@ The checks below were chosen after seeing the planned result. Three independent 
 
 On 29 April, SALLY's 22 singly credited codas form at least two clusters (about 3.32 ms and 2.98–3.30 ms). If her true voice is near 2.92 ms, the double credits are hers and her other "own" codas belong to someone else. Either way, the wearer label on that tag is unreliable. The data cannot tell which way.
 
-**Two launch trips have a caller whose voice is not the labelled wearer's.** W02 rows 2100 and 2152 (S01 row numbers, header = row 1) are credited to PINCHY on 31 March 2015. Their IPIs are 3.30 and 3.26 ms on her tag, and 3.33 and 3.26 ms on FORK's tag. Only 6 of PINCHY's 134 singly credited codas are at or below 3.30 ms. Nearby on her tag, codas near 3.28 ms alternate with codas near 3.44 ms a few seconds apart, so this is not drift. The voice fits FORK or an untagged whale of similar size. FORK's own tag marks both calls as another whale's. Row 2100 is one of W02's fast openings followed by a long dive. Removing both rows would leave W02 at 40/43 sound hits. If FORK was the caller, the event would pair one whale's call with *another* whale's dive, which is the question of [T01](dive-intention.md). We cannot claim that from this evidence.
+**Two launch trips show a possible caller mismatch.** W02 rows 2100 and 2152 (S01 row numbers, header = row 1) are credited to PINCHY on 31 March 2015. Their IPIs are 3.30 and 3.26 ms on her tag, and 3.33 and 3.26 ms on FORK's tag. Only 6 of PINCHY's 134 singly credited codas are at or below 3.30 ms. Nearby on her tag, codas near 3.28 ms alternate with codas near 3.44 ms a few seconds apart, so this is not drift. The voice fits FORK or an untagged whale of similar size better than PINCHY. Six of PINCHY's own singly credited codas are as low, so the labelled whale cannot be excluded with certainty. FORK's own tag marks both calls as another whale's. Row 2100 is one of W02's fast openings followed by a long dive. As a sensitivity analysis only, removing both rows would leave W02 at 40/43 sound hits; the launch result is unchanged. If FORK was the caller, the event would pair one whale's call with *another* whale's dive, which is the question of [T01](dive-intention.md). We cannot claim that from this evidence.
 
 **Side observation.** On 31 March and 19 March 2015 the fitted clock offsets differ from the tag-on times in the table by exactly 3,600 s. One tag's start time in that metadata is probably an hour off. The links do not use it.
 
@@ -55,4 +55,4 @@ Use role `1` as a caller identity only where the voice agrees. Before scoring a 
 
 **What would change our minds.** IPI read independently from raw audio that disagrees with the table values. Or a second deployment of SALLY at about 2.92 ms, which would return the 29 April double credits to her.
 
-[Plan](../../experiments/ipi-roles-plan.md) · [Replay](../../experiments/README.md#voice-marker-audit) · [Log](../../LOG.md) · [Sources](../../SOURCES.md#s22-dswp-retagged-table)
+[Plan](../../experiments/ipi-roles-plan.md) · [Replay](../../experiments/README.md#voice-marker-audit) · [Log](../../LOG.md) · [Sources](../../SOURCES.md#s19a-retagged-deployment)
