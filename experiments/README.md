@@ -498,6 +498,22 @@ Expect, on 10 dates:
 
 Verdict *A supported*. The without-sw061b and no-voice-check runs give the same verdict. A second implementation written only from the [plan](reply-direction-plan.md) reproduced the counts. The plan's criterion for the travel-time explanation had the wrong sign; see the report.
 
+## Reply direction on 2018 tags
+
+```sh
+.venv/bin/python -I experiments/reply_direction_2018.py "$D/S04"
+```
+
+Uses the 27 [S04](../SOURCES.md#s04-may-recordings) worksheets above, checked against [inputs.sha256](inputs.sha256), and `xlrd==2.0.2`. Expect:
+
+- 243 sw140b rows with blank `Focal`, dropped;
+- **W 0.629 [0.350–0.889]**;
+- **N 0.783 [0.619–1.054]**;
+- verdict *INCONCLUSIVE*;
+- the no-voice-check run: *REPLICATES*.
+
+The second implementation, written from the [plan](reply-direction-2018-plan.md), gave 0.638 and 0.810 because it uses its own random stream.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

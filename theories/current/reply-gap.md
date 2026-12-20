@@ -29,6 +29,24 @@ Three independent reviewers tried to break the result.
 
 **Strongest remaining caveat.** 446 "other" codas start within 0.5 s of a wearer coda's start. If some are echoes or wearer codas labelled as another whale, they inflate overlaps and deepen the dip. Removing all of them, which also removes genuine overlaps, weakens the dip to 0.67 (W) and 0.70 (N); removing those within 1 s gives 0.75 and 0.78. The direction of the effect survives every cleaning. Its size depends on how near-coincident codas are assigned.
 
+## Replication on 2018 tags (new encounters)
+
+The [plan](../../experiments/reply-direction-2018-plan.md) was frozen before any reply timing was computed on these sheets. The method is unchanged. The data are the [S04](../../SOURCES.md#s04-may-recordings) worksheets: tags sw140a, sw140b and sw143a, May 2018, annotated by the Haifa team. These encounters are not in S19A.
+
+| | Pairs | Turns, observed / expected | O/E [95 % recording bootstrap] | Overlaps O/E |
+| --- | ---: | --- | --- | --- |
+| **W · wearer replies** | 116 | 28 / 44.5 | **0.63** [0.35–0.89] | 1.54 |
+| **N · another whale replies** | 118 | 34 / 43.4 | **0.78** [0.62–1.05] | 1.05 |
+
+**Planned verdict: inconclusive.**
+
+- **The delay-free direction replicates.** The wearer's own quick replies are depleted on new encounters, and that direction is the one that rules out travel time.
+- **The other direction does not reach the bar.** Its interval includes 1. Overlap excess is clear only for W.
+- **The voice check matters.** Without it, both directions pass the replication rule (W 0.62 [0.32–0.83], N 0.80 [0.66–0.96]), mostly because of one recording, sw140b_25.
+- **Coverage.** Only 15 of 27 recordings contribute pairs. 243 rows, every row of 8 sw140b recordings, have no `Focal` label, and 4 recordings contain only wearer codas.
+- **Limits.** There are two dates and three tags, and the bootstrap over recordings is optimistic.
+- **Independent check.** A second implementation written only from the plans gave W 0.638 and N 0.810, with the same verdict.
+
 ## What this means
 
 - "Turn-taking within 2 s" should not be used as evidence that whales answer each other promptly. In these data they do the opposite.
