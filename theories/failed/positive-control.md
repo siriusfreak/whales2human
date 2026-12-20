@@ -1,8 +1,8 @@
 # T-89 · Would our listener test detect a response we know happened?
 
-**No, not at the sample sizes we use.** We applied the listener-response design common in this repository to sperm whales exposed to sounds with documented effects: naval sonar and killer-whale playbacks. Under the frozen rules **1 of 31** exposures could be scored, and the control **failed**. A looser version, chosen after seeing that result, scored 5 exposures. It leaned in the documented direction (4 foraging stops against 1.93 expected) without reaching significance. That is nearly the same pattern as the partner-call test in [#76](https://github.com/DenisSergeevitch/whales2human/pull/76): 5 calls, 3 onsets against 1.17 expected.
+**The frozen test could not answer: attrition left one exposure.** We applied the listener-response design common in this repository to sperm whales exposed to sounds with documented effects: naval sonar and killer-whale playbacks. Under the frozen rules **1 of 31** exposure starts could be scored, with 0 stops against 0.19 expected. The positive control therefore **failed to pass, and is inconclusive** about the design's sensitivity. Its sample-size calibration was planned only after a pass, so it was not run.
 
-Read null or inconclusive listener results here with this in mind. With about five usable cues, our design cannot tell a real, documented response from none.
+The lesson we can support is about attrition. Prior-state eligibility and local baselines removed 30 of 31 exposures here, much as they removed 29 of 34 partner calls in [#76](https://github.com/DenisSergeevitch/whales2human/pull/76). Report the number of scorable cues beside every null result.
 
 ## The test
 
@@ -20,8 +20,9 @@ The [plan](../../experiments/positive-control-plan.md) was frozen before any out
 
 | | Exposure cues | Control cues |
 | --- | ---: | ---: |
-| Period starts | 31 | 4 |
-| Not foraging just before, or too little data after | 20 | 3 |
+| Period starts (2 more at the very start of a record, where the transition is unobservable) | 31 | 4 |
+| Incomplete 5-minute prior or 10-minute following window | 0 | 0 |
+| Prior-state exclusion: no buzz in the 5 minutes before | 20 | 3 |
 | Fewer than 10 nearby baseline minutes | 10 | 0 |
 | **Scored** | **1** | **1** |
 | Foraging stopped, observed / expected | 0 / 0.19 | 1 / 0.54 |
@@ -32,13 +33,13 @@ The [plan](../../experiments/positive-control-plan.md) was frozen before any out
 
 These checks were added after the planned result. They are not a test.
 
-- **The series has no gaps** (one-minute steps on every tag), so the abstentions are not a data error.
+- **The series has two gaps.** sw10_149a jumps from 44,700 to 49,800 s (84 missing minutes; source rows 9408 → 9493), and sw10_150a from 40,740 to 41,520 s (12 missing minutes; rows 10310 → 10323). The analysis treats the missing minutes as unknown: they are never counted as buzz-free and never enter a window. No cue window crosses either gap, so the gaps do not explain the abstentions. An earlier version of this page wrongly said there were no gaps.
 - **The documented response is visible in raw rates.** 5 of 6 whales with both baseline and exposure minutes buzzed less often during exposure (sign test p = 0.11). For example, sw09_160a buzzed in 0.364 of baseline minutes and 0.114 of exposure minutes.
-- **A looser design:** foraging in the previous 10 minutes, and a base rate from all baseline minutes of the same whale. It scores 5 exposures: 4 stops against 1.93 expected (O/E 2.07, p = 0.068). Controls: 1 against 1.11.
+- **A looser, different design** (exploratory): foraging in the previous 10 minutes, and a base rate from all baseline minutes of the same whale. It scores 5 exposures on only 4 whales; sw09_160a contributes two of them, so the five are not independent. 4 stops against 1.93 expected (p = 0.068); controls 1 against 1.11. This is not a measurement of the frozen design's sensitivity at five cues.
 
 ## What this means
 
-- A null listener result built from 5–10 cues cannot rule out even a response as strong as stopping feeding at a sonar. Report the number of scorable cues next to every null, and do not retire a theory on fewer than about 15.
+- The frozen test cannot tell us how many cues a listener test needs; it scored one. What it shows is attrition.
 - Eligibility rules that require a particular prior state ("resting", "foraging") discard most cues, because the prior state rarely holds at the moment of the cue. This happened here (1 of 31 scored) and in #76 (5 of 34).
 - Local baselines need unexposed neighbouring time. Back-to-back events leave none.
 

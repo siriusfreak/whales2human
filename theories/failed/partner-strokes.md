@@ -4,7 +4,7 @@
 
 ## Why the earlier tests could not decide
 
-[#76](https://github.com/DenisSergeevitch/whales2human/pull/76) scored only 5 partner calls, because it required a resting listener near the surface. [#89](https://github.com/DenisSergeevitch/whales2human/pull/89) showed that this kind of design scores 1 of 31 known sonar and killer-whale exposures, and so cannot see even a strong, documented response. The [plan](../../experiments/matched-rate-plan.md) replaces the requirement with **matching**. Each cue is compared with moments of the same animal in the same situation: for the Norwegian whales, behavioural state and recent foraging; for the Dominica tags, depth band, recent stroking and vertical direction.
+[#76](https://github.com/DenisSergeevitch/whales2human/pull/76) scored only 5 partner calls, because it required a resting listener near the surface. [#89](https://github.com/DenisSergeevitch/whales2human/pull/89) showed that this kind of design keeps only 1 of 31 known sonar and killer-whale exposures, so it could not even be checked on a documented response. The [plan](../../experiments/matched-rate-plan.md) replaces the requirement with **matching**. Each cue is compared with moments of the same animal in the same situation: for the Norwegian whales, behavioural state and recent foraging; for the Dominica tags, depth band, recent stroking and vertical direction.
 
 ## Stage 1 · The design sees a known response
 
