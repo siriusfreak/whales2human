@@ -107,6 +107,22 @@ The [frozen plan](ipi-roles-plan.md) defines P1–P3. Expect delta **0.05 ms**, 
 
 After the plan was frozen we found 342 click IPIs of `65535`, a missing-value code. The script drops them. `--literal` keeps them, as the plan reads. That changes three descriptive P1 counts and no verdict. One 54-click coda lists only 40 gaps; links use the gaps present. The second implementation reproduced every planned number. It counted the 9 links with a blank `Focal` (sw133b) separately, which gives 162 single-focal links instead of 171.
 
+## Reply direction
+
+[Whales avoid replying within two seconds](../theories/current/reply-gap.md) uses the S22 table (download as in the [voice marker audit](#voice-marker-audit)). Standard library only; about 10 s.
+
+```sh
+python3 -I experiments/reply_direction.py "$D/S22/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect, on 10 dates:
+
+- **W (the wearer replies):** turns 144 against 291.8, O/E 0.493; overlaps O/E 1.706.
+- **N (another whale replies):** turns 144 against 287.3, O/E 0.501.
+- **Δ:** −0.016, date bootstrap −0.162 to +0.328.
+
+Verdict *A supported*. The without-sw061b and no-voice-check runs give the same verdict. A second implementation written only from the [plan](reply-direction-plan.md) reproduced the counts. The plan's criterion for the travel-time explanation had the wrong sign; see the report.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
