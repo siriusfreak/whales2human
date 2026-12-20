@@ -914,6 +914,11 @@ The attachment replay matched the original detailed output byte for
 byte. These checks use the same recordings. The commands above run
 the published analysis.
 
+## Partner call and fluke strokes
+[Partner call and strokes](../theories/current/partner-fluke.md) needs the [S19A table](../SOURCES.md#s19a-retagged-deployment) from the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) link and eight [S06](../SOURCES.md#s06-depth-and-posture) tag files: `sw14_119a/b`, `sw15_078a/c`, `sw15_090a/b`, `sw15_091a/b`, each `prh10.mat`. Their SHA-256 values are in [inputs.sha256](inputs.sha256); the two `sw15_091` files come from the same Mendeley listing. Use NumPy and SciPy as for the [dive replay](#dive-forecasts).
+.venv/bin/python -I experiments/partner_fluke.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" --onsets
+Expect **5 eligible partner episodes, O 3, E 1.17, P(X>=O) 0.0743**, and the verdict *INCONCLUSIVE (fewer than 15 eligible partner episodes)*. The third-whale result is 1 episode, O 1, E 0.07. A second implementation written only from the [plan](partner-fluke-plan.md) reproduced every count, onset and sensitivity value.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
