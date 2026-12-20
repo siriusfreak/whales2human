@@ -362,6 +362,34 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## Duration at onset
+
+[PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151)
+· [Plan](duration-before-entry-plan.md) · [Results](../theories/failed/duration-before-entry.md).
+Set D to an external directory containing the 27 [May worksheets](#other-recordings)
+in S04. Fetch [S19A](../SOURCES.md#s19a-retagged-deployment) as below.
+The script checks [May](inputs.sha256) and [CSV](paired-opening.sha256)
+hashes. From the repository root with Python 3.14.8 run
+
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+python3 -m venv "$D/duration-env"
+P="$D/duration-env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2
+"$P" -I experiments/duration_before_entry.py "$D" --details
+"$P" -I experiments/duration_before_entry.py "$D" --details --transfer
+```
+
+Expect 402 of 839 diagnostic pairs with A still ending or continuing
+at B's start. For the main forecast expect 554 and 164 starts,
+History → Update .05012739 → .04849269 and .04890792 → .04753146.
+Detail rows give day, file, P (0 in diagnostic), A, B, B role, B duration,
+train mean and full A prediction, then Last, History and Update for
+the main cases. Times in seconds, source rows count headers. No manual
+matching. A separate decimal-time enumeration with augmented least squares
+checked all 1,557 row selections and predictions including diagnostics.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).
