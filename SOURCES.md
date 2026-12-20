@@ -26,6 +26,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
 | 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
+| 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @siriusfreak · [#89](https://github.com/DenisSergeevitch/whales2human/pull/89) | [Positive control](theories/failed/positive-control.md) | [S23](#s23-norway-sonar-states) · Per-minute buzz, state and exposure labels of 12 tagged whales; counts only, no rows redistributed. |
 | 2026-12-20 | @siriusfreak · [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) | [Voice marker](theories/current/voice-marker.md), [W02 caveat](discoveries/dive.md) | [S19A](#s19a-retagged-deployment) · Per-click inter-pulse intervals, wearer names and focal flags for 3,933 codas. [S01](#s01-dominica-dialogues) · Row join for the launch locators. Counts and medians only; no rows redistributed. |
 | 2026-12-20 | @siriusfreak · [#76](https://github.com/DenisSergeevitch/whales2human/pull/76) | [T01 partner strokes](theories/current/partner-fluke.md) | [S06](#s06-depth-and-posture) · Depth and whale-frame acceleration of eight tags (sw14_119a/b, sw15_078a/c, sw15_090a/b, sw15_091a/b) for stroke onsets; no sensor traces published. [S19A](#s19a-retagged-deployment) · Links, focal labels and voices as in #71. |
@@ -146,6 +147,25 @@ Whitehead and Luke Rendell**, [Individual, unit and vocal clan level identity cu
 (2016). Used for attribution context only. Sharma et al. and
 Diamant et al. provide the two linked releases. The cross-day
 comparison is our reanalysis.
+
+## S87M Norway annotations
+
+**Joseph Giacomo Mine, Pascale Hatt, Sumit Kumar Ram, Maris Basha,
+Alon Cohen, Nianlong Gu, Leo Perrier, Quentin Gallot and Richard
+Hahnloser**, [Annotating vocal activity segments of wild killer whales, humpback whales, sperm whales and fin whales from Norway](https://doi.org/10.5281/zenodo.24194869),
+Zenodo release 13 November 2026, CC BY 4.0. Use the annotated
+19 December WAV for clock checks, both annotation CSVs for species
+marks, and Table 1 and methods from the guide (PDF SHA-256
+`4505ad251ebd803aa0ac585e0c2cdc92d30efd99433131bdb91a49cb78913771`).
+The [S09](#s09-whalesonic) team collected the underlying recordings.
+These are overlapping views. [Input hashes](experiments/close-lead.sha256)
+cover the WAV, CSVs and decoded S09 samples. Use the S09
+`Recordings/recording_overview.xlsx` (SHA-256
+`813576277097ad2489b29be07b93de081e599902fb86f7b4f4fd67e232e7726d`)
+for selection and the [HDF5 windows](experiments/lead_download.py)
+for buoy tracks and pressure. Timing alignment, filtering, path
+matching and comparisons are our reanalysis. No positions, audio
+or annotation tables included.
 
 ## Adding credit
 
