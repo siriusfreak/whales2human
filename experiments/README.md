@@ -631,6 +631,62 @@ bottom, and supply that external text file with --manual. Approximate
 crowded centers separately where visible. The hand sensitivity depends
 on this judgment. The paper's exposure interval is hard-coded.
 
+## Bahamas echo test
+
+[Evidence gap](../theories/current/bahamas-echo.md) · [Plan](bahamas-echo-plan.md) ·
+[S185B](../SOURCES.md#s185b-bahamas-tracks).
+Use an empty external D, Python 3.14.8 and curl from the repository root.
+
+```sh
+u=https://glotin.univ-tln.fr/PIMC/DEMO
+curl -fsSL --retry 2 "$u/VIDEO/PIMCTRACK_V30_Bahamas_demo_NORMAL_hydro1.mp4" -o "$D/Bahamas-B2.mp4"
+u=$u/demo_3d/data
+curl -fsSL --retry 2 "$u/hydr1_19502p.wav" -o "$D/hyd1.wav"
+curl -fsSL --retry 2 "$u/coordonnees_hydros.txt" -o "$D/hydgeom.txt"
+for k in 1 2 3 4 5; do
+  curl -fsSL --retry 2 "$u/position_baleine_$k.txt" -o "$D/autec$k.txt"
+done
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 av==19.1.0 scipy==1.18.1
+"$P" -I experiments/bahamas_echo.py "$D" --details --plant
+```
+
+Check 4,467 peaks, 231 earlier peaks with candidate inverted returns,
+17 hits across all tracks using 15 distinct later peaks and no passing
+track. Hit lines give track, earlier sample, delay in milliseconds,
+inverted correlation and alternative count including the selected hit.
+Only the optional --plant control should pass track 3. The detector
+uses decoded samples, so use the pinned decoder and check counts
+if moving to a different platform. No manual assignments.
+
+## Guadeloupe echoes
+
+[Path check](../theories/current/guadeloupe.md) · [Plan](guadeloupe-plan.md) ·
+[S188G](../SOURCES.md#s188g-guadeloupe-echoes). From the repository root
+with Python 3.14.8, curl and an empty external directory D. Allow about
+0.82 GB downloaded and 1.16 GB of WAVs plus the environment. If the
+server declines ranges, extract the 25 [listed](guadeloupe.sha256)
+WAVs from ZIP 121020 into D and omit --download.
+
+```sh
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+"$D/env/bin/python" -I experiments/guadeloupe.py "$D" --download --details
+"$D/env/bin/python" -I experiments/guadeloupe.py "$D" --plant
+```
+
+Check 1,343 inverted matches, 1,159 kept, 74 regular histories,
+zero qualifying pairs. The 27 recent lines give minute, last samples
+and periods for A then B (two starts followed by two periods), shared
+count and signed range separation in samples. No shared count is zero.
+Train lines give four starts, four lags and median period in samples.
+History lines give distinct starts, windows sharing a mark and largest
+reuse count. Strongest lines give peak indices, aligned lag, filtered
+cosine, raw and filtered correlations. With --plant only, expect
+150/150 recovered and 19 scored cases in the first minute. No manual
+assignments. No measurements from injected signals enter the field test.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
