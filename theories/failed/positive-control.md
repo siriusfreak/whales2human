@@ -43,6 +43,6 @@ These checks were added after the planned result. They are not a test.
 - Eligibility rules that require a particular prior state ("resting", "foraging") discard most cues, because the prior state rarely holds at the moment of the cue. This happened here (1 of 31 scored) and in #76 (5 of 34).
 - Local baselines need unexposed neighbouring time. Back-to-back events leave none.
 
-**Next test.** Freeze a design on this dataset that scores most cues: a per-whale rate model of buzzing with a regression on exposure, instead of eligibility-gated onsets. Show that it detects the sonar effect at n ≤ 15. Then apply it unchanged to coda cues on two-tag days.
+**Next test.** Freeze a design on this dataset that scores most cues: a per-whale rate model of buzzing with a regression on exposure, instead of eligibility-gated onsets. Predefine its coverage and precision targets without treating the one-cue result as a sensitivity estimate. Then apply it unchanged to coda cues on two-tag days.
 
 [Plan](../../experiments/positive-control-plan.md) · [Replay](../../experiments/README.md#positive-control) · [Log](../../LOG.md) · [Source](../../SOURCES.md#s23-norway-sonar-states)
