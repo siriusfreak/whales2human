@@ -1,6 +1,6 @@
 # Calls were not more common just before a dive
 
-**Retired as a test of A for these tags.** We anchored on every dive instead of every call (Quick & Janik 2012, see [LITERATURE.md](../../LITERATURE.md)). For each surface stay that ended in a dive to 30 m, we counted the distinct other voices heard in the last 2 minutes. That was compared with the same stretch of surface time in other stays on the same tag that continued at least 2 more minutes. **The pre-dive windows held no more voices than the matched windows** (78 dives, S = +3.2, upper p = 0.27, lower p = 0.78). The positive sum comes from one dive.
+**Retired as a test of A for these tags.** We anchored on every dive instead of every call (Quick & Janik 2012, *Proc R Soc B*, [doi:10.1098/rspb.2011.2537](https://doi.org/10.1098/rspb.2011.2537)). For each surface stay that ended in a dive to 30 m, we counted the distinct other voices heard in the last 2 minutes. That was compared with the same stretch of surface time in other stays on the same tag that continued at least 2 more minutes. **The pre-dive windows held no more voices than the matched windows** (78 dives, S = +3.2, upper p = 0.27, lower p = 0.78). The positive sum comes from one dive.
 
 ## Result
 
@@ -16,7 +16,7 @@ The [plan](../../experiments/dive-anchored-plan.md) was frozen before any voice 
 - **By date.** Of 10 dates with at least 3 dives, the sum is positive on 1 and negative on 4.
 - **Driver.** The positive total comes from one dive on sw061b (2 March 2015), with 47 codas in its last 2 minutes. Without that tag, S = −2.4.
 - **Verdict:** **B** (no excess beyond time at the surface).
-- **Independent check.** A second implementation written only from the plans gave the same S and verdict. It scored 72 dives, because it dropped the three tags without a voice signature; that changes no non-zero term.
+- **Dive accounting.** This implementation scores 78 dives. The second implementation, written only from the plans, scored 72, because it dropped the three tags without a voice signature (sw078b, sw114a, sw115b, 6 dives, all with zero voices in both windows). Both give S = +3.23 and the same verdict.
 
 ## What this does and does not show
 
