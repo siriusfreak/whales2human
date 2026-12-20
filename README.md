@@ -36,11 +36,16 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 | [Two voices change together](discoveries/paired-starts.md) | On two dates the later voice started a new rhythm **before the earlier voice's second click** reached the recorder. That rules out one simple explanation for how they coordinated, subject to the sound paths being direct. |
 | [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. |
 
-*Reviewed 2026-12-20 in [#109](https://github.com/DenisSergeevitch/whales2human/pull/109). No discovery changed. The [source check](experiments/source-audit.md) helps distinguish credits across branches. A [literature and data map](LITERATURE.md) ([#122](https://github.com/DenisSergeevitch/whales2human/pull/122)) changes no discovery.
+*Reviewed 2026-12-20 in [#109](https://github.com/DenisSergeevitch/whales2human/pull/109). No discovery changed. The [source check](experiments/source-audit.md) helps distinguish credits across branches. A [literature and data map](LITERATURE.md) ([#122](https://github.com/DenisSergeevitch/whales2human/pull/122)) changes no discovery. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.
+ The [movement test](theories/current/entry-motion.md) in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) remains inconclusive. The [April array check](theories/failed/vertical-order.md) in [#43](https://github.com/DenisSergeevitch/whales2human/pull/43) found no usable pair. The [Hawaii forecast](theories/current/pacific-arrival.md) in [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) lacked paired trains on the reserved dates.*
  The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.
  The [movement test](theories/current/entry-motion.md) in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) remains inconclusive. The [April array check](theories/failed/vertical-order.md) in [#43](https://github.com/DenisSergeevitch/whales2human/pull/43) found no usable pair. The [Hawaii forecast](theories/current/pacific-arrival.md) in [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) lacked paired trains on the reserved dates.*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
+
+*Reviewed 2026-12-20 in [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126). No discovery changed. [A clock check](theories/current/coda-sonar.md) found 56 shared peaks between two sets of annotations on one recording.*
+
+*Reviewed 2026-12-20 in [PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117). No discovery changed. [Predicting a role switch](theories/failed/azores-turn.md) lost on the Azores recording and nine earlier dates.*
 
 *Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
 
@@ -58,6 +63,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 *Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
 *Reviewed 2026-12-20. The [paired-depth forecast](theories/current/convergence.md) in [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) was inconclusive and leaves the four [launch findings](LOG.md#launch) unchanged.*
+
+*Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
 
 ## How to join the research
 
