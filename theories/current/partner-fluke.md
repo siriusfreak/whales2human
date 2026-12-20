@@ -14,8 +14,8 @@ The [plan](../../experiments/partner-fluke-plan.md) was frozen in commit `3b0746
 
 - **Partner call.** A call by the other tagged whale, heard on the listener's tag, whose pulse interval is within 0.10 ms of the caller's voice.
 - **Third-whale call.** A call heard on both tags and credited to neither wearer, whose voice matches neither.
-- **Eligible.** The listener is no deeper than 30 m, has not stroked during the preceding 30 s, and is not descending.
-- **Outcome.** Stroking begins within 30 s of the end of the call.
+- **Eligible.** The listener is no deeper than 30 m, its stroke level stays below the threshold from 30 s to 2 s before the end of the call (the frozen window; the last 2 s are not checked), and it is not descending.
+- **Outcome.** The stroke level crosses the threshold within 30 s of the end of the call. The level is a centred 5 s RMS of band-passed acceleration, so a crossing marks when filtered stroking energy passes a per-tag threshold, up to about 2.5 s before or after the first physical fluke beat. It is not the exact onset of swimming.
 - **Comparison.** The listener's own rate of starting to stroke at eligible moments within ±10 minutes on the same tag.
 
 | | Partner calls | Third-whale calls |
@@ -28,6 +28,10 @@ The [plan](../../experiments/partner-fluke-plan.md) was frozen in commit `3b0746
 | Onsets within 30 s, observed / expected from the listener's own rate | **3 / 1.17** | 1 / 0.07 |
 
 Three of the 5 eligible partner calls were followed by strokes, 9 to 14 s later. All three were heard by FORK on 31 March 2015 (sw090b). The listener's own nearby rate predicted 1.17 such onsets. If every call were as likely as the listener's baseline to precede strokes, 3 or more would happen with probability 0.074. The caller was already stroking in the 10 s before each of the 5 calls: PINCHY in four, TWEAK in one. The single eligible third-whale call was also followed by strokes. A 15 s or 60 s horizon and the 29 April 2014 day leave fewer than 15 eligible calls.
+
+**Stricter window (review check).** In 13 of the 591 comparison moments, the level had already crossed the threshold in the 2 s before the moment. Requiring rest right up to the cue keeps the same 5 partner calls and the same 3 crossings, and lowers the expected count from 1.17 to 1.08 (p = 0.057). The verdict is unchanged: inconclusive, 5 of the 15 required calls. Every crossing comes from one listener on one day, so a departure both whales were already starting remains the strongest explanation.
+
+**Caller labels.** "Partner" calls are those whose pulse interval matches the caller's own voice ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)). That is evidence about who called, not certainty: signatures of different whales can lie within 0.06 ms of each other.
 
 | Day | Listener | Eligible partner calls | Onsets | Expected |
 | --- | --- | ---: | ---: | ---: |
