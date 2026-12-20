@@ -737,6 +737,12 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
 
+## Sustained order
+
+[T02 · lead runs](lead-runs/README.md) tests the next two pairs after
+a switch, revisits the earlier entry forecast and audits source assignments
+on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
@@ -796,14 +802,68 @@ The [frozen plan](ipi-roles-plan.md) defines P1–P3. Expect delta **0.05 ms**, 
 
 After the plan was frozen we found 342 click IPIs of `65535`, a missing-value code. The script drops them. `--literal` keeps them, as the plan reads. That changes three descriptive P1 counts and no verdict. One 54-click coda lists only 40 gaps; links use the gaps present. The second implementation reproduced every planned number. It counted the 9 links with a blank `Focal` (sw133b) separately, which gives 162 single-focal links instead of 171.
 
-## Partner call and fluke strokes
+## Buzz peaks and pitch
 
-[Partner call and strokes](../theories/current/partner-fluke.md) needs the [S19A table](../SOURCES.md#s19a-retagged-deployment) downloaded as in the [voice marker audit](#voice-marker-audit) and eight [S06](../SOURCES.md#s06-depth-and-posture) tag files: `sw14_119a/b`, `sw15_078a/c`, `sw15_090a/b`, `sw15_091a/b`, each `prh10.mat`. Their SHA-256 values are in [inputs.sha256](inputs.sha256); the two `sw15_091` files come from the same Mendeley listing. Use NumPy and SciPy as for the [dive replay](#dive-forecasts).
+[T-119](../theories/failed/buzz-peaks.md) · [Plan and correction](buzz-peaks-plan.md)
+· [Clock check](buzz_clock_check.py) · [Forecast](buzz_peaks.py).
+Use [S101B](../SOURCES.md#s101b-buzz-tables) Data Sheet 1 for the model.
+Only the clock check needs [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and the packages beyond NumPy. Both scripts check input hashes.
+Tested on macOS with Python 3.14.7. Run from the repository root.
 
 ```sh
-.venv/bin/python -I experiments/partner_fluke.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" --onsets
+D="$(mktemp -d)"
+curl -fsSL --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+curl -fsSL --retry 2 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$D/Manuscript_mtab_etab.Rd"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_clock_check.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd"
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --compare-clocks --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details --attachment
 ```
 
+The clock check recovers one origin per tag by subtracting elapsed
+seconds from UTC in every minute row. Compare its `offset_s` with
+`CORRECTION` in the scorer. Expect −7200, −7200, −7200, −282, 0, 0, +5
+in printed tag order. Each of the last two columns sums the smaller
+of the two counts of starts per minute, divided by the number of
+covered buzz starts for that clock. Count only bins with known
+`nBUZZ`, including their left edge and excluding their right edge.
+For 186b expect 278/278 with the correction and 264/278 without it.
+
+The first forecast command uses only 2005 (294 cases, peak slope
+−.00179401). The second includes the two previously scored 2017
+dates. Expect 202 test cases, context .01638285, peaks .01635811,
+101 closer and 101 worse, rotation tail .316. The hindsight bounds
+are 2.273664% and 0.000469%. The post hoc adjacency check has
+37 cases, 23 closer and rotation tail .400.
+
+Each `case` line gives clock shift in seconds (0 for primary), table
+IDs for B, previous B and A, seconds since A ended, observed square
+root of pitch variance, four forecasts and the last two squared errors.
+`skip` gives the first failed check for a B row. Hours past 23 continue
+from deployment midnight. For `case 0 sw17_182b_84` expect previous B
+`sw17_182b_83`, A `sw17_182a_78`, 89.5 s and .07189672 vs .07190250.
+
+`--compare-clocks` runs both selections. Each `donor` row gives the
+shift, B, status, old and new A, and both ages on corrected clocks.
+At shift zero expect 150 unchanged, 39 changed, 20 lost and 13 added
+on test dates. The last command reproduces the [superseded run](https://github.com/ildarshidullin-png/whales2human/blob/8887e3012578096a57d7defc939191bed4618267/theories/failed/buzz-peaks.md)
+(209 test cases, .01693465 vs .01694876, rotation tail .954).
+Omit `--details` for summaries.
+
+A separate Codex reconstruction used integer microseconds, SQL joins
+and augmented least squares. All 496 corrected primary triples matched.
+Outcomes and four forecasts agreed within 10⁻¹² at printed precision.
+The attachment replay matched the original detailed output byte for
+byte. These checks use the same recordings. The commands above run
+the published analysis.
+## Partner call and fluke strokes
+[Partner call and strokes](../theories/current/partner-fluke.md) needs the [S19A table](../SOURCES.md#s19a-retagged-deployment) downloaded as in the [voice marker audit](#voice-marker-audit) and eight [S06](../SOURCES.md#s06-depth-and-posture) tag files: `sw14_119a/b`, `sw15_078a/c`, `sw15_090a/b`, `sw15_091a/b`, each `prh10.mat`. Their SHA-256 values are in [inputs.sha256](inputs.sha256); the two `sw15_091` files come from the same Mendeley listing. Use NumPy and SciPy as for the [dive replay](#dive-forecasts).
+.venv/bin/python -I experiments/partner_fluke.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" --onsets
 Expect **5 eligible partner episodes, O 3, E 1.17, P(X>=O) 0.0743**, and the verdict *INCONCLUSIVE (fewer than 15 eligible partner episodes)*. The third-whale result is 1 episode, O 1, E 0.07. A second implementation written only from the [plan](partner-fluke-plan.md) reproduced every count, onset and sensitivity value.
 
 ## Contributions
