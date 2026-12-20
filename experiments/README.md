@@ -319,6 +319,45 @@ on 21 early targets and −.00390470 on 41 later ones. Rotation tails
 target fraction, five forecasts, saving, companion counts and number
 of unknown calls in shared recordings. No manual matching.
 
+## Close lead
+
+[Plan](close-lead-plan.md) · [analysis](close_lead.py) · [result](../theories/current/close-lead.md).
+Use [S09](../SOURCES.md#s09-whalesonic) and [S87M](../SOURCES.md#s87m-norway-annotations).
+Set D to an empty external directory. Allow about 4 GB of space.
+Tested with Python 3.14.8, curl and libsndfile 1.2.2. The
+[reader](lead_download.py) fetches public ranges. Add `--local`
+to its two calls to use full original HDF5 files already in D.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 h5py==3.16.0
+url=https://zenodo.org/api/records/24194869/files
+for f in 2023-12-19--22-10-13--fully_annotated_clip.wav annotated_no_orca_clicks.csv annotated_with_orca_clicks.csv; do
+  curl -fsSL --retry 2 "$url/$f/content" -o "$D/$f" || exit 1
+done
+"$P" -I experiments/lead_download.py "$D"
+"$P" -I experiments/close_lead.py "$D" --details
+"$P" -I experiments/lead_download.py "$D" --transfer
+"$P" -I experiments/close_lead.py "$D" --transfer --details
+"$P" -I experiments/lead_local.py "$D"
+```
+
+[Checksums](close-lead.sha256) for WAV and CSV use file bytes.
+For NPY use the decoded little-endian float32 sample bytes,
+no header. IDs 0–9 follow FILES in the reader, then the buoy letter.
+IDs 2 and 4 lack a primary channel and are skipped. Local checks
+use A, B, C, Top in that order on each of three buoys.
+
+Expect zero residual ticks on the 28 alignment checks. Trial lines
+give path A and B reference ticks, signed leads on buoys B, C, D,
+median and observed interval (zero for missing), all in 10 µs
+ticks relative to excerpt start. Error order follows the results
+table. Expect 12 manual-supported forecasts, 15 automated, one
+later, zero primary transfer and three additional. The nine
+extra channels in the [local check](lead_local.py) give no buoy
+passing all criteria. No manual matching.
+
 ## Spectral entry test
 
 [Plan](spectral-entry-plan.md) · [analysis](spectral_entry.py) · [results](../theories/current/spectral-entry.md).
