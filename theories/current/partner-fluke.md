@@ -1,5 +1,6 @@
 # T01 · Does the other tagged whale's call start the listener swimming?
 
+**Short answer: inconclusive.** We could test only **5** calls whose pulse interval was consistent with the partner's while the listener rested near the surface. The plan required 15, and all three threshold crossings came from one listener on one day. In all 5, the caller was already swimming. The test cannot separate a cue from a departure both whales had already begun.
 > **Update.** A [matched-rate design](../failed/partner-strokes.md), checked first on a documented response, scored 32 of these calls and found no excess stroking (p = 0.70). This question is retired for these tags.
 
 **Short answer: inconclusive.** We could test only **5** calls in which the caller was confirmed by voice and the listener was resting near the surface. The plan required 15. In all 5, the caller was already swimming. The test cannot separate a cue from a departure both whales had already begun.
@@ -43,7 +44,7 @@ Three of the 5 eligible partner calls were followed by strokes, 9 to 14 s later.
 
 ## What we learned
 
-**Most voice-confirmed exchanges between two tagged whales happened at depth.** On 1 April 2015, every partner call reached a listener at 45 m or deeper. On 31 March, all 14 calls heard by PINCHY arrived at 48 m or deeper. A "resting listener near the surface" is rarely present when the other tagged whale calls. This limits any surface-departure test of T01 on these tags, not just ours.
+**Most exchanges consistent with the partner's pulse interval between two tagged whales happened at depth.** On 1 April 2015, every partner call reached a listener at 45 m or deeper. On 31 March, all 14 calls heard by PINCHY arrived at 48 m or deeper. A "resting listener near the surface" is rarely present when the other tagged whale calls. This limits any surface-departure test of T01 on these tags, not just ours.
 
 **The available examples point the wrong way for a clean test.** Every eligible partner call came from a caller already swimming. If the listener then started too, a shared departure explains the event as well as a cue does.
 

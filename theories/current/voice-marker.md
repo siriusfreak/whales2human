@@ -2,9 +2,9 @@
 
 **Question.** Every recipient test so far treats role `1` on a tag as the whale wearing that tag. Does a physical voice marker, the inter-pulse interval (IPI), confirm that label?
 
-**Short answer.** The planned test was **inconclusive**: only 8 calls could be scored, and all 8 agreed with the label. Two things matter more. The marker is stable for the same whale across deployments. It also **gives evidence of a possible caller mismatch on at least 16 calls on two dates**, including two of the 45 [W02](../../discoveries/dive.md) trips. It cannot settle the 37 double credits of 29 April 2014.
+**Short answer.** The planned test was **inconclusive**: only 8 calls could be scored, and all 8 agreed with the label. Two things matter more. The same whale's interval tends to be similar across deployments. It also **gives evidence of a possible caller mismatch on at least 16 calls on two dates**, including two of the 45 [W02](../../discoveries/dive.md) trips. It cannot settle the 37 double credits of 29 April 2014.
 
-## Why a pulse interval identifies a caller
+## Why a pulse interval can point to a caller
 
 Each sperm whale click is a short train of pulses. The gap between pulses comes from sound bouncing inside the head, so it scales with head length. It stays stable for one animal and differs between animals of different size. The [Assayag et al. table](../../SOURCES.md#s19a-retagged-deployment) gives an IPI for each click of 3,933 codas recorded on 22 tag deployments of named Dominica whales. We take the median click IPI of each coda.
 
@@ -27,7 +27,7 @@ The planned test failed to discriminate for a biological reason. Whales tagged o
 
 The checks below were chosen after seeing the planned result. Three independent reviewers, each with a different angle, tried to refute them. Their objections narrowed the claims to what follows.
 
-**The marker identifies a returning whale.** Shuffling names over the 18 named signatures never matched the observed mean same-whale difference of 0.025 ms in 20,000 permutations. It cannot separate every pair, though. About 10 % of different-whale pairs lie within 0.058 ms, for example ATWOOD and SAM, or FRUIT and SOURSOP on the same day.
+**Returning whales tend to have similar intervals.** Shuffling names over the 18 named signatures never matched the observed mean same-whale difference of 0.025 ms in 20,000 permutations. That tests average similarity within whales, not identification of an individual: signatures of different whales overlap, so assigning a call to a particular whale needs a separate assignment test. About 10 % of different-whale pairs lie within 0.058 ms, for example ATWOOD and SAM, or FRUIT and SOURSOP on the same day.
 
 **Fourteen double credits point to one of the two wearers (evidence of a likely mismatch, not proof).** A call labelled as the wearer on both tags must be wrong at least once. The voice suggests which credit to keep. Signatures of different whales can lie within 0.06 ms of each other, so this reading is probabilistic.
 
