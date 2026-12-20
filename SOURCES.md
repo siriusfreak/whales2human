@@ -78,6 +78,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @siriusfreak · [#106](https://github.com/DenisSergeevitch/whales2human/pull/106) | [Partner strokes, matched](theories/failed/partner-strokes.md) | [S23](#s23-norway-sonar-states) · Per-minute states for Stage 1. [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) · Same six tags, links and voices as #76. No new data. |
 | 2026-12-20 | @siriusfreak · [#128](https://github.com/DenisSergeevitch/whales2human/pull/128) | [Voice quorum](theories/failed/voice-quorum.md) | [S06](#s06-depth-and-posture) · Depth, pitch and acceleration of 21 tags, 15 files used for the first time (checksums added to the inventory); no traces published. [S19A](#s19a-retagged-deployment) · Codas, focal labels and IPIs. |
 | 2026-12-20 | @siriusfreak · [#155](https://github.com/DenisSergeevitch/whales2human/pull/155) | [Dive-anchored voices](theories/failed/dive-anchored.md) | [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) · Same 21 tags, voices and depth as #128. No new data. |
+| 2026-12-20 | @weals-theater with OpenAI Codex · [#227](https://github.com/DenisSergeevitch/whales2human/pull/227) | [T-227](theories/failed/vertical-pace.md) | Reuse [S01](#s01-dominica-dialogues) onsets, intervals and local roles, [S06](#s06-depth-and-posture) pressure and pitch, and [S19A](#s19a-retagged-deployment) focal flags on [T-49](theories/current/convergence.md) pairs. Forecast B’s depth from recent motion and A’s earlier pace. Same recordings. Check contested credits from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) separately. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -229,6 +230,8 @@ says MIT. No separate data permission assumed. From S58B we use only
 [codamd.csv](https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv),
 SHA-256 `e3fc6b402eeafa94a168ed215255255ed3d3acbeef2d65abe54312526b42a899`,
 for coda number, focal flag and wearer name. No tables redistributed.
+
+[T-227](theories/failed/vertical-pace.md) reuses those six tag views and the T-49 joins (Tag, TsTo, nClicks, ICI1–4 and Focal). Keep 53 spaced links with one corroborated focal view and one corroborated non-focal view. No new sample or independent identity check.
 
 ## S58B Spectral labels
 
