@@ -27,4 +27,15 @@ Within 250 ms, **3 of 4** pairs both changed to split fives. Farther apart, **0 
 
 The close exception was rows 1796/1797. Widen the boundary to 300 ms and the result becomes **3 of 8**. An unchanged pair starts just 250.6 ms apart. This is an exploratory association after hearing both starts. It does not predict whether the other whale will enter.
 
+## Voice check
+
+A [later check](../experiments/w03-voices-plan.md) compared the pulse interval (IPI) of the two voices in the two decisive March pairs. A reflection from the surface or seabed would repeat the same clicks: same IPI and nearly the same gaps.
+
+| Pair | IPI earlier / later | Difference | Largest gap difference | Planned reading |
+| --- | --- | ---: | ---: | --- |
+| Rows 1784/1785 | 2.96 / 3.31 ms | 0.35 ms | 30 ms | Two voices. The later one matches the tag wearer, FORK (3.32 ms) |
+| Rows 1917/1918 | 3.28 / 3.38 ms | 0.09 ms | 40 ms | Ambiguous: below the 0.10 ms rule, though the click ranges 3.283–3.292 and 3.358–3.417 ms do not overlap |
+
+**Neither pair is an echo.** Their gap patterns differ by 30–40 ms. For 1917/1918, IPI cannot say whether the two sources were two whales of similar size. Its five clicks interleave with the other call's, which one whale making one click at a time is unlikely to produce. Under the frozen rule the voice check leaves the premise **unresolved** for that pair. The May 2018 pair has no IPI data. [Replay](../experiments/README.md#w03-voice-check).
+
 [Sharma et al. dialogues](../SOURCES.md#s01-dominica-dialogues) · [Gubnitsky et al. May recordings](../SOURCES.md#s04-may-recordings) · [19 opportunities](../experiments/paired-starts.csv) · [Replay](../experiments/README.md#paired-starts) · [A harder prediction](../theories/current/shared-rhythm.md)
