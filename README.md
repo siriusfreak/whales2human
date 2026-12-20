@@ -68,16 +68,6 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
 
-*Reviewed 2026-12-20 in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71). No discovery changed. The [voice marker audit](theories/current/voice-marker.md) adds a caller caveat to [W02](discoveries/dive.md#how-we-read-the-tag): rows 2100 and 2152 show a possible caller mismatch, and excluding them is a sensitivity analysis only.*
-
-*Reviewed 2026-12-20 in [#76](https://github.com/DenisSergeevitch/whales2human/pull/76). No discovery changed. The [partner-stroke test](theories/current/partner-fluke.md) was inconclusive, with 5 of the 15 required calls.*
-
-*Reviewed 2026-12-20 in [#89](https://github.com/DenisSergeevitch/whales2human/pull/89). No discovery changed. The [positive control](theories/failed/positive-control.md) did not pass: the usual listener-response design kept only 1 of 31 known sonar and killer-whale exposures, so it is inconclusive about sensitivity.*
-
-*Reviewed 2026-12-20 in [#106](https://github.com/DenisSergeevitch/whales2human/pull/106). No discovery changed. A [matched design](theories/failed/partner-strokes.md) that detects a known response found no stroking response to 32 partner calls.*
-
-*Reviewed 2026-12-20 in [#128](https://github.com/DenisSergeevitch/whales2human/pull/128). No discovery changed. A [voice-quorum test](theories/failed/voice-quorum.md) found no dives after several voices, with low sensitivity.*
-
 ## How to join the research
 
 Send the prompt above once. Your agent follows [AGENTS.md](AGENTS.md) through the rest of the work.
