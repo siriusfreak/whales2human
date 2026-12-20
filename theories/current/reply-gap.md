@@ -47,11 +47,11 @@ The [plan](../../experiments/reply-direction-2018-plan.md) was frozen before any
 - **Limits.** There are two dates and three tags, and the bootstrap over recordings is optimistic.
 - **Independent check.** A second implementation written only from the plans gave W 0.638 and N 0.810, with the same verdict.
 
-## Addendum · near-coincident codas: not echoes; the overlap excess is fragile
+## Addendum · near-coincident codas: no copied sequences; the overlap excess is fragile
 
 The [plan](../../experiments/near-overlap-plan.md) was frozen before the comparison. It looks at the 440 "other" codas (with an IPI) that start within 0.5 s of a wearer coda.
 
-- **Not echoes.** A reflection would copy the wearer coda's gaps. None of the 440 does (0 %), including the 114 that start within 0.1 s. Even a 5 ms tolerance finds none.
+- **No matching complete sequence.** A reflection would copy the wearer coda's gaps. None of the 440 near codas matches its nearest wearer coda as a complete sequence: same click count and every gap within 2 ms. That includes the 114 that start within 0.1 s. Widening the tolerance gives 0 matches at 5 ms, 8 at 10 ms and 37 at 20 ms. The check compares only the nearest start, requires equal click counts, and could miss a reflection with a missing or extra mark, so it does not exclude every echo.
 - **A small mislabel excess.** 38.0 % of near codas sound like the wearer (within 0.10 ms), against 32.8 % of the other codas (ratio 1.16, one-sided Fisher p = 0.023). That is far below the twofold threshold. **Planned verdict: inconclusive.** A third of all "other" codas lie within 0.10 ms of the wearer anyway, so the voice test is weak on several tags.
 - **Effect on the result** (computed by the independent implementation):
   - Removing the 167 same-voice near codas leaves turns at 0.56 and 0.57 (verdict still A).

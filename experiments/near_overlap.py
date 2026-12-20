@@ -39,7 +39,7 @@ def main(path):
             same = abs(o["ipi"] - F) <= 0.10
             if d <= 0.5:
                 copy = w is not None and o["n"] == w["n"] and all(abs(x - y) < 0.002 for x, y in zip(o["gaps"], w["gaps"]))
-                near.append({"tag": tag, "same": same, "copy": copy, "lag": d})
+                near.append({"tag": tag, "same": same, "copy": copy, "lag": d, "o": o, "w": w})
             else:
                 far.append({"tag": tag, "same": same})
     a = sum(x["same"] for x in near); b = len(near) - a
@@ -52,6 +52,11 @@ def main(path):
     print(f"Ratio {sn / sf if sf else float('inf'):.2f}, Fisher one-sided p {p:.4g}")
     print(f"Near codas copying their wearer coda's gaps (same clicks, every gap within 2 ms): {cp} ({100 * cp / len(near):.1f}%)")
     print(f"  of which within 0.1 s: {sum(x['copy'] for x in near if x['lag'] <= 0.1)} of {sum(x['lag'] <= 0.1 for x in near)}")
+    # Descriptive tolerance replay (requested in review): same rule with wider gap tolerances
+    for tol in (0.002, 0.005, 0.010, 0.020):
+        k = sum(1 for x in near if x["w"] is not None and x["o"]["n"] == x["w"]["n"]
+                and all(abs(a - b) < tol for a, b in zip(x["o"]["gaps"], x["w"]["gaps"])))
+        print(f"  gap tolerance {tol * 1000:.0f} ms: {k} of {len(near)} near codas match their nearest wearer coda")
     if (sn >= 2 * sf and p < 0.05) or cp / len(near) >= 0.25:
         v = "ECHO/MISLABEL SUPPORTED"
     elif p >= 0.05 and cp / len(near) < 0.10:
