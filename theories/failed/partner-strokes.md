@@ -13,7 +13,7 @@
 | Exposures | 13 of 31 | 4 / 19.2 | **0.0006** |
 | Controls (ship approach, noise playback) | 4 of 4 | 3 / 3.9 | 0.49 |
 
-The 16 abstentions are the 2005 sonar runs. Those tags have no unexposed minutes. In random subsets the design reached p < 0.05 in 60 % of draws with 5 exposures and in 100 % with 10.
+18 exposures abstained, as the plan requires them to be counted. 16 are the 2005 sonar runs, whose tags have no unexposed minutes. The other two: sw08_152a minute 276 has only 4 matching reference minutes, and sw09_142a minute 563 has none even after relaxing the stratum to state alone. 13 + 18 = 31. In random subsets the design reached p < 0.05 in 60 % of draws with 5 exposures and in 100 % with 10.
 
 ## Stage 2 · Partner calls on two-tag days
 
