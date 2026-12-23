@@ -754,6 +754,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1607 · The last call of an exchange](last-word/README.md)
 
+[T-1832 · Type-change turn point](coda-boundary/README.md)
+
 [T-1605 · Wear in common calls](worn-words/README.md)
 
 [T-1773 · The heart of a sleeping sperm whale](sleeping-heart/README.md)
@@ -39567,6 +39569,21 @@ python -IB experiments/slow-ending-caller/check_support.py PATH_TO_DOMINICA_CODA
 
 Expect 4,546 calls, 471 stratum-dates and three slow-ending cells among 130 evaluable cells. Every retained call in the three qualifying cells has `IDN=0`. The script reports sample sizes after and before geometry trimming, the last-gap ratio and the retained IDN counts for each qualifying cell.
 
+## Cross-ocean buzz-tempo transfer and online causal detector
+
+[T-1400](../theories/current/buzz-tempo-transfer.md) · [Frozen plan](buzz-tempo-transfer-plan.md) · [Verification log](buzz-tempo-transfer-checks.md) · [Checksums](buzz-tempo-transfer.sha256) · [Primary scorer](buzz_tempo_transfer.py) · [Blind independent verifier](buzz_tempo_transfer_check.py) · [Post-hoc diagnostics](buzz_tempo_transfer_diagnostics.py).
+
+Requires the 8 SHA-256-pinned external inputs in a directory `$D` outside the repository: [S590Z](../SOURCES.md#s590z-dominica-feeding-buzzes) (`data/manifest.csv`, `data/dswp/buzz_events.csv`, `data/dswp/buzz_clicks.csv`, `data/ceti2024/buzz_features.csv` under `$D/S590Z/data/`), [S101B](../SOURCES.md#s101b-buzz-tables) (`$D/S101B/Data_Sheet_1.ZIP`), [S299R](../SOURCES.md#s299r-regular-search-trains) (`$D/S299R/Supplement_data.csv`), and [S744A / S-AZORES-ECHO](../SOURCES.md#s744a-azores-click-trains) (`$D/S744A/sw17_196a_data.mat`, `$D/S744A/sw17_196a_echo.mat`). Tested with Python 3.14.2, NumPy 2.5.5, and SciPy 1.18.1.
+
+```sh
+python3 -I experiments/buzz_tempo_transfer.py --test
+python3 -I experiments/buzz_tempo_transfer.py "$D" --all
+python3 -I experiments/buzz_tempo_transfer_check.py "$D"
+python3 -I experiments/buzz_tempo_transfer_diagnostics.py "$D"
+```
+
+Expect all 5 synthetic self-tests and 8/8 SHA-256 checks to pass, the T-590 guard to reproduce `0.330244 → 0.319247` (`+3.33%`, `227` events / `10` tags), Primary Test 1 (`DSWP → Norway S101B`, `3,144` buzzes / `28` tags) to give `1.710888 → 1.711176` (`-0.02%`, 95% rel CI `[-0.48%, +0.54%]`, rotation `p = 0.9795`, frozen verdict `Fails transfer`, cross-ocean transfer unresolved), Primary Test 2 (exploratory `tau = 0.50 s` trigger on pre-segmented DSWP buzzes + 1 appended click, `3,140` triggers / `20` whales) to give `0.344203 → 0.322181` (`+6.40%`, 95% rel CI `[+3.83%, +9.41%]`, rotation `p = 0.0005`, frozen verdict `Online forecast holds`), and the Azores single-whale check (`105` annotated / `154` blind online triggers) to give `-11.03%` retrospective and `-192.48%` (`-192.57%` verifier) blind online. Expect `buzz_tempo_transfer_diagnostics.py` to print S5 without zero pauses (`+3.58%`, `22/27`, `rot p = 0.9155`), DSWP all-pause retro LOO (`-1.92%`, CI `[-8.28%, +2.90%]`), DSWP online without `depth_m` (`+6.75%`, `rot p = 0.0005`), and Azores interval overlaps (`48/154` non-overlapping at `g = 0.25 s`, `0/104` non-overlapping at `g = 0.10 s`, `-11.25%` zero-shot). No source rows or raw files are stored in Git.
+
 ## Good hunt
 
 [Result](../theories/failed/good-hunt.md) · [Plan](good-hunt/plan.md) · [Expected output](good-hunt/output.txt).
@@ -42568,6 +42585,12 @@ python3 -I -B experiments/third_contour_trade.py
 ```
 
 Expect 664 reserved triples and a failed gate (.009499 training RMS, .64153 earlier concentration). The [continuous check](third-contour-bounds.md) uses the first script after verifying its hash. It encloses the best pair-only slope between .790770172 and .790770173, using the proposed heights and flows from the numerical solver. Low digits or link choices may vary by platform. The [rounded check](third-contour-grid.md) independently rebuilds 170 later triples. The largest fraction in either grid is .004022194. The [synthetic check](third-contour-design.md) verifies that eight combinations can isolate the last opening on an equal-duration grid. The last three checks were added after seeing the acoustic support. No movement was scored.
+
+## Prefix-free coda types
+
+[T-1815](../theories/failed/prefix-code.md) · [Frozen plan](prefix-code-plan.md) · [Scores](prefix-code-results.md) · [Scorer](prefix_code.py) · [Collision list](prefix-collisions.csv). Standard library; pinned S02/S01 stay outside Git. Run `--gate`, then the full command. Corrected expected real/decoy-median collision rates are .080338/.061721 in S02 and .101887/.075472 in S01 without `-NOISE`; prefix-free fails. S02 has 200 decoys lower than real; S01 has 193 lower, two tied and five higher. At 5% tolerance S01 real and median both use five collisions, so the old reversal is superseded.
+
+The [prefix-rich Mediterranean transfer](prefix-rich-transfer-plan.md) uses [prefix_rich_transfer.py](prefix_rich_transfer.py) and [S782M scores](prefix-rich-transfer-results.md). Corrected expectation excluding unassigned `NA`: 10/466 real collisions, real .021459227 vs decoy median .023605150, 140/200 decoys at least as high, all gates fail. Regenerate the 598-row list with `python3 -I experiments/prefix_collision_list.py "$D" experiments/prefix-collisions.csv`.
 
 ## Social brake
 
