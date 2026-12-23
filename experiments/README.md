@@ -2,6 +2,18 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+
+See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
+
+See the [opening memory replay](../theories/failed/address-memory.md#coverage-and-replay) for S01 two-candidate forecasts.
+
+See the [interleaved pair replay](../theories/current/interleaved.md#coverage-and-replay) for S01 quartet forecasts.
+
+See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-replay) for S01 timing after a four-role cycle.
+
+See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
+
+See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
@@ -753,6 +765,8 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1609 · Calls and wind](wind/README.md)
 
 [T-1607 · The last call of an exchange](last-word/README.md)
+
+[T-1832 · Type-change turn point](coda-boundary/README.md)
 
 [T-1605 · Wear in common calls](worn-words/README.md)
 
@@ -2853,6 +2867,18 @@ All 21 test labels were slow, so all 20 shifts tied. This 2016 date has
 now been scored. A separate calculation used pairwise chord lengths
 to check all 157 paths and augmented least squares to check all three
 additional forecast tables. The values agreed to six decimal places.
+
+## Retagged Dominica ending reproduction
+
+[T-78](../discoveries/closing-retagged.md) applies the original W01 rule to the [Assayag et al. retagged table](../SOURCES.md#s19a-retagged-deployment). The replay imports the launch opening rule, checks the pinned CSV hash and otherwise uses only the Python standard library.
+
+```sh
+python3.11 -I experiments/retagged_closing.py \
+  "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" \
+  --csv experiments/retagged-closing-cases.csv --details
+```
+
+Expect **65/70 raw forecasts** and **49/51 matched versus 31.1667 expected**, verdict **reproduces**. The manifest contains every outcome, ordered control and exact expectation. The [plan](retagged-closing-plan.md) predates suffix scoring; this is same-encounter annotation reproduction, not a new population.
 
 ## Sixth click
 
@@ -39585,6 +39611,21 @@ python -IB experiments/slow-ending-caller/check_support.py PATH_TO_DOMINICA_CODA
 
 Expect 4,546 calls, 471 stratum-dates and three slow-ending cells among 130 evaluable cells. Every retained call in the three qualifying cells has `IDN=0`. The script reports sample sizes after and before geometry trimming, the last-gap ratio and the retained IDN counts for each qualifying cell.
 
+## Cross-ocean buzz-tempo transfer and online causal detector
+
+[T-1400](../theories/current/buzz-tempo-transfer.md) · [Frozen plan](buzz-tempo-transfer-plan.md) · [Verification log](buzz-tempo-transfer-checks.md) · [Checksums](buzz-tempo-transfer.sha256) · [Primary scorer](buzz_tempo_transfer.py) · [Blind independent verifier](buzz_tempo_transfer_check.py) · [Post-hoc diagnostics](buzz_tempo_transfer_diagnostics.py).
+
+Requires the 8 SHA-256-pinned external inputs in a directory `$D` outside the repository: [S590Z](../SOURCES.md#s590z-dominica-feeding-buzzes) (`data/manifest.csv`, `data/dswp/buzz_events.csv`, `data/dswp/buzz_clicks.csv`, `data/ceti2024/buzz_features.csv` under `$D/S590Z/data/`), [S101B](../SOURCES.md#s101b-buzz-tables) (`$D/S101B/Data_Sheet_1.ZIP`), [S299R](../SOURCES.md#s299r-regular-search-trains) (`$D/S299R/Supplement_data.csv`), and [S744A / S-AZORES-ECHO](../SOURCES.md#s744a-azores-click-trains) (`$D/S744A/sw17_196a_data.mat`, `$D/S744A/sw17_196a_echo.mat`). Tested with Python 3.14.2, NumPy 2.5.5, and SciPy 1.18.1.
+
+```sh
+python3 -I experiments/buzz_tempo_transfer.py --test
+python3 -I experiments/buzz_tempo_transfer.py "$D" --all
+python3 -I experiments/buzz_tempo_transfer_check.py "$D"
+python3 -I experiments/buzz_tempo_transfer_diagnostics.py "$D"
+```
+
+Expect all 5 synthetic self-tests and 8/8 SHA-256 checks to pass, the T-590 guard to reproduce `0.330244 → 0.319247` (`+3.33%`, `227` events / `10` tags), Primary Test 1 (`DSWP → Norway S101B`, `3,144` buzzes / `28` tags) to give `1.710888 → 1.711176` (`-0.02%`, 95% rel CI `[-0.48%, +0.54%]`, rotation `p = 0.9795`, frozen verdict `Fails transfer`, cross-ocean transfer unresolved), Primary Test 2 (exploratory `tau = 0.50 s` trigger on pre-segmented DSWP buzzes + 1 appended click, `3,140` triggers / `20` whales) to give `0.344203 → 0.322181` (`+6.40%`, 95% rel CI `[+3.83%, +9.41%]`, rotation `p = 0.0005`, frozen verdict `Online forecast holds`), and the Azores single-whale check (`105` annotated / `154` blind online triggers) to give `-11.03%` retrospective and `-192.48%` (`-192.57%` verifier) blind online. Expect `buzz_tempo_transfer_diagnostics.py` to print S5 without zero pauses (`+3.58%`, `22/27`, `rot p = 0.9155`), DSWP all-pause retro LOO (`-1.92%`, CI `[-8.28%, +2.90%]`), DSWP online without `depth_m` (`+6.75%`, `rot p = 0.0005`), and Azores interval overlaps (`48/154` non-overlapping at `g = 0.25 s`, `0/104` non-overlapping at `g = 0.10 s`, `-11.25%` zero-shot). No source rows or raw files are stored in Git.
+
 ## Good hunt
 
 [Result](../theories/failed/good-hunt.md) · [Plan](good-hunt/plan.md) · [Expected output](good-hunt/output.txt).
@@ -42587,6 +42628,12 @@ python3 -I -B experiments/third_contour_trade.py
 
 Expect 664 reserved triples and a failed gate (.009499 training RMS, .64153 earlier concentration). The [continuous check](third-contour-bounds.md) uses the first script after verifying its hash. It encloses the best pair-only slope between .790770172 and .790770173, using the proposed heights and flows from the numerical solver. Low digits or link choices may vary by platform. The [rounded check](third-contour-grid.md) independently rebuilds 170 later triples. The largest fraction in either grid is .004022194. The [synthetic check](third-contour-design.md) verifies that eight combinations can isolate the last opening on an equal-duration grid. The last three checks were added after seeing the acoustic support. No movement was scored.
 
+## Prefix-free coda types
+
+[T-1815](../theories/failed/prefix-code.md) · [Frozen plan](prefix-code-plan.md) · [Scores](prefix-code-results.md) · [Scorer](prefix_code.py) · [Collision list](prefix-collisions.csv). Standard library; pinned S02/S01 stay outside Git. Run `--gate`, then the full command. Corrected expected real/decoy-median collision rates are .080338/.061721 in S02 and .101887/.075472 in S01 without `-NOISE`; prefix-free fails. S02 has 200 decoys lower than real; S01 has 193 lower, two tied and five higher. At 5% tolerance S01 real and median both use five collisions, so the old reversal is superseded.
+
+The [prefix-rich Mediterranean transfer](prefix-rich-transfer-plan.md) uses [prefix_rich_transfer.py](prefix_rich_transfer.py) and [S782M scores](prefix-rich-transfer-results.md). Corrected expectation excluding unassigned `NA`: 10/466 real collisions, real .021459227 vs decoy median .023605150, 140/200 decoys at least as high, all gates fail. Regenerate the 598-row list with `python3 -I experiments/prefix_collision_list.py "$D" experiments/prefix-collisions.csv`.
+
 ## Social brake
 
 [T-1804](../theories/failed/social-brake.md) · [Frozen plan](social-brake-plan.md) · [Scores](social-brake-results.md) · [Scorer](social_brake.py). Python 3.13, NumPy and SciPy; pinned S429C stays outside Git. Run `--gate`, then the full command. Expected: 337 abrupt and 1,100 announced pause-tag rows (315 and 1,008 distinct pauses by B), primary gains −0.004673 and −0.020303 per 1,000, all gates failed.
@@ -42701,4 +42748,66 @@ Expect:
 - `DESCRIPTIVE (post hoc)`: 5 own codas vs 27.18 expected (0.35 per window), lower p 0.0840; 67 of 78 dives with no annotated other voice in any window.
 
 A second implementation written only from the [plan](dive-anchored-plan.md) gave the same S. It scored 72 dives, because it dropped tags without a signature.
+
+## T-335 Caller acceleration
+
+[Plan](caller-acceleration-plan.md) · [analysis](caller_acceleration.py) ·
+[independent recount](caller_acceleration_check.py) ·
+[result](../theories/failed/caller-acceleration.md).
+Keep `D` outside the checkout with the [S01 CSV](#start-with-one-file)
+and the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV saved as
+`$D/S19A/roles.csv`. Both are checked by SHA-256. The analysis uses
+the Python 3.11+ standard library. Tested with Python 3.13.18.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/caller_acceleration.py "$D" --details
+python3 -I experiments/caller_acceleration.py "$D" --shuffles 0 --power
+python3 -m venv "$D/accel-env"
+"$D/accel-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/accel-env/bin/python" -I experiments/caller_acceleration_check.py "$D"
+```
+
+Expect 204 development cases with 55 replies, equal-date gain
+**−0.00856** (3/7 dates), shuffle p = 0.5245 and verdict FAIL. The
+spent later dates give −0.00060 (1/5) and sw103a −0.00042 on 10 cases.
+The 1,000 shuffles take about 40 s. `--power` is a post hoc check
+(0/100, 26/100 and 68/100 SUPPORT at 0, −0.5 and −1.0 logit per SD).
+The recount expects the same counts and −0.00857. Each `--details`
+row gives tag, REC, the four S01 or S19A row numbers (header is row
+one), local role, I1–I3 in seconds, the cue and the outcome (1 if
+another role started within 10 s). No manual choices.
+
+## T-354 Stroke matching
+
+[Question and misses](../theories/failed/stroke-matching.md) ·
+[Plan](stroke-matching-plan.md) · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+· [S164F](../SOURCES.md#s164f-double-deployments). Use the same input as
+[the double deployment check](#two-tags-on-one-whale). Tested with
+Python 3.12.5. Run from the repository root. No manual annotation.
+The scripts verify the archive digest. The R time-class warnings are
+expected. We use epoch seconds and check 60-second steps.
+
+```sh
+D=$(mktemp -d)
+f=Supplementary_data.Rdata
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/$f" -o "$D/$f"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/stroke_matching.py "$D/$f" --cases > "$D/scores.txt"
+head -39 "$D/scores.txt"
+"$P" -I experiments/check_stroke_matching.py "$D/$f" "$D/scores.txt"
+```
+
+Groups 0–3 are 241, 244/245, 255 and 259. Expect 2,022 cases,
+917 marked, 405 wins, 1,175 ties and 442 losses. Equal-pair MSE
+3.911927 → 3.929702. The checker ends with `checked 2022`.
+In the score table s3 repeats B's last count, own fits B, context
+uses both histories, cue is the update, always ignores the flag,
+main adds the flag to the fit and both adds the update to main.
+Each case line gives donor tag, one-based A cue and B target rows,
+buzz flag, A and B changes and the signed context and cue errors
+(observed minus forecast). Keep this output outside the checkout.
 
